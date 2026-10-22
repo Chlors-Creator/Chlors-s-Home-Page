@@ -31,7 +31,7 @@ const postsByYear = [...posts.reduce((groups, post) => {
           <span>{year}</span>
         </div>
         {yearPosts?.map((post) => (
-          <a class="post" href={`/posts/${post.slug}/`}>
+          <a class="post" href={`/posts/${post.id}/`}>
             <time>{post.data.date.toISOString().slice(5, 10)}</time>
             <h3>{post.data.title}</h3>
             <span class="arrow">→</span>

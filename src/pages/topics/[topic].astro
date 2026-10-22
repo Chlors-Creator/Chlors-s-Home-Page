@@ -42,7 +42,7 @@ const posts = (await getCollection('posts', ({ data }) => data.topic === title))
       <p class="empty-state">这个专题暂时没有文章。</p>
     ) : (
       posts.map((post) => (
-        <a class="post" href={`/posts/${post.slug}/`}>
+        <a class="post" href={`/posts/${post.id}/`}>
           <time>{post.data.date.toISOString().slice(0, 10)}</time>
           <div>
             <h3>{post.data.title}</h3>

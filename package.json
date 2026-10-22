@@ -12,16 +12,16 @@
     "test": "node --test tests"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.3",
+    "@astrojs/check": "^0.9.12",
+    "@kitlangton/rolling-number": "^0.4.1",
     "amplitudejs": "^5.3.2",
-    "astro": "^5.13.5",
-    "music-metadata": "^11.15.0",
-    "typescript": "^5.8.0",
-    "three": "^0.183.0",
-    "@kitlangton/rolling-number": "^0.4.1"
+    "astro": "^7.4.2",
+    "music-metadata": "^12.2.3",
+    "three": "^0.186.1",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260702.1",
-    "wrangler": "^4.86.0"
+    "@cloudflare/workers-types": "^5.20261022.1",
+    "wrangler": "^4.151.3"
   }
 }
