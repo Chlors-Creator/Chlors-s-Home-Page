@@ -1,0 +1,64 @@
+---
+import { readFileSync } from 'node:fs';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const guideContent = readFileSync(new URL('./content.html', import.meta.url), 'utf8');
+---
+<BaseLayout title="数理方法">
+  <header class="report-head">
+    <div><p class="eyebrow">STUDY NOTES / 04 / NOTE_003</p><h1>数理方法</h1></div>
+    <div class="report-meta">FINAL REVIEW<br />复变 · 变换 · 定解问题</div>
+  </header>
+  <div class="study-guide">
+    <nav class="tabs" aria-label="复习板块"><button class="tab active" data-panel="knowledge">01 知识点</button><button class="tab" data-panel="papers">02 期末卷汇总</button><button class="tab" data-panel="generator">03 题库组卷</button></nav>
+    <div set:html={guideContent} />
+    <a class="study-back" href="/notes/">返回 04 笔记目录</a>
+  </div>
+  <script is:inline data-astro-rerun>
+const Q=(text,answer)=>({text,answer});
+const banks={
+choice:[
+Q('若 f(z)=u+iv 在区域内解析，则下列关系正确的是：A. uₓ=vᵧ；B. uₓ=−vᵧ；C. uᵧ=vₓ；D. uₓ=uᵧ。','答案：A。Cauchy–Riemann 方程为 uₓ=vᵧ、uᵧ=−vₓ。'),
+Q('∮<sub>|z|=2</sub> e<sup>z</sup>/z³ dz 等于：A. 2πi；B. πi；C. 0；D. 2π。','答案：B。Cauchy 高阶公式取 n=2，积分为 2πi·(eᶻ)″|₀/2!=πi。'),
+Q('在约定 F(ω)=∫f(t)e<sup>−iωt</sup>dt 下，f′(t) 的 Fourier 变换是：A. iωF；B. −iωF；C. F′；D. ω²F。','答案：A。分部积分并假设边界项消失，得到 F{f′}=iωF。'),
+Q('L{H(t−a)}（a>0）等于：A. e<sup>−ap</sup>/p；B. 1/p；C. e<sup>ap</sup>/p；D. p e<sup>−ap</sup>。','答案：A。直接积分 ∫ₐ∞e⁻ᵖᵗdt=e⁻ᵃᵖ/p。'),
+Q('区间 (0,π) 两端固定的弦振动问题，其空间特征函数为：A. cos(nx)；B. sin(nx)；C. eⁿˣ；D. sinh(nx)。','答案：B。边界 X(0)=X(π)=0 对应 sin(nx)，n=1,2,…。'),
+Q('若 Laurent 展开在 0<|z|<R 内成立，则 z=0 是：A. 必为极点；B. 必为本性奇点；C. 孤立奇点或可去奇点；D. 非孤立奇点。','答案：C。穿孔圆盘存在 Laurent 展开，但负幂项可能全为零（可去），有限个非零（极点），也可能无限多个（本性）。'),
+Q('函数 1/(z−2) 在 z=2 处是：A. 可去奇点；B. 一阶极点；C. 二阶极点；D. 本性奇点。','答案：B。分母有一次零点且分子非零。'),
+Q('若 f 为偶函数且变换存在，则 F(ω) 的虚部为：A. 奇函数；B. 恒为零；C. 偶函数；D. 不确定。','答案：B。偶函数乘 sin(ωt) 为奇函数，在对称全轴积分为零。')],
+judge:[
+Q('解析函数的实部与虚部都是调和函数。','答案：正确。在解析区域内由 C–R 方程可得 Δu=Δv=0。'),
+Q('若 z₀ 是 f 的极点，则 f 在 z₀ 连续。','答案：错误。极点处函数无界，不能连续延拓为有限值。'),
+Q('Fourier 变换把时域微分变成频域乘 iω（采用 e⁻ⁱωᵗ 约定）。','答案：正确。由分部积分得到该性质。'),
+Q('Laplace 变换中 L{f′}=pF(p)+f(0)。','答案：错误。正确公式为 pF(p)−f(0)。'),
+Q('固定端弦振动的空间模态可取 cos(nx)。','答案：错误。固定端齐次位移边界对应 sin(nx)；cos(nx) 常见于两端 Neumann 边界。'),
+Q('留数定理求闭曲线积分时，只需加上曲线内部的孤立奇点留数。','答案：正确。前提是被积函数在路径上无奇点且曲线正向。'),
+Q('单位阶跃延迟项 g(t−a)H(t−a) 的 Laplace 变换含因子 e⁻ᵃᵖ。','答案：正确。变换为 e⁻ᵃᵖG(p)。'),
+Q('热方程的分离变量时间因子通常为振荡三角函数。','答案：错误。热方程模态随时间指数衰减；三角函数常出现在波动方程时间因子。'),
+Q('若闭曲线内无奇点，解析函数沿该曲线的积分为零。','答案：正确。由 Cauchy 积分定理。')],
+calc:[
+Q('计算 ∮<sub>|z|=1</sub> dz/(z−2)。','答案：被积函数在 |z|<1 内解析，因此积分为 0。'),
+Q('求 f(z)=1/(z²+1) 在 z=i 处的留数。','答案：简单极点留数为 lim(z−i)/(z²+1)=1/(2i)=−i/2。'),
+Q('求 Fourier 变换 F{e<sup>−a|t|</sup>}，a>0，采用 e⁻ⁱωᵗ 约定。','答案：拆成正负半轴积分：1/(a+iω)+1/(a−iω)=2a/(a²+ω²)。'),
+Q('求 L⁻¹{1/[p(p+1)]}。','答案：部分分式 1/p−1/(p+1)，所以 f(t)=1−e⁻ᵗ（t≥0）。'),
+Q('解初值问题 y′+2y=0，y(0)=3。','答案：特征解 y=Ce⁻²ᵗ；代入初值 C=3，故 y(t)=3e⁻²ᵗ。'),
+Q('解弦振动方程 uₜₜ−uₓₓ=0（0<x<π），固定端，u(0,x)=sin x，uₜ(0,x)=0。','答案：仅 n=1 模态，u(x,t)=sin x cos t。代入初位移、初速度及边界均满足。'),
+Q('求 uₜ−uₓₓ=0（全实轴）的 Fourier 变换后方程，并写出频域解，初值变换为 Φ(ω)。','答案：Uₜ+ω²U=0，U(ω,t)=Φ(ω)e⁻ω²ᵗ。逆变换即热核与初值的卷积。'),
+Q('计算 ∫₀∞ e⁻²ᵗ cos(3t)dt。','答案：取 Laplace 变换或积分公式，结果为 2/(2²+3²)=2/13。'),
+Q('求 1/(z−1) 在 z=0 的 Taylor 展开及收敛范围。','答案：1/(z−1)=−1/(1−z)=−∑ₙ₌₀∞zⁿ，收敛于 |z|<1。'),
+Q('计算 ∮<sub>|z|=2</sub> (z+1)/[z(z−1)] dz。','答案：内部极点 0、1 的留数分别为 −1、2，和为 1；积分=2πi。'),
+Q('求 L⁻¹{1/(p²+4)}。','答案：标准变换 L{sin(at)}=a/(p²+a²)，故结果为 (1/2)sin(2t)。'),
+Q('解 uₜₜ−4uₓₓ=0 的全轴初值问题，初位移 φ(x)=0，初速度 ψ(x)=1。','答案：达朗贝尔公式给 u(x,t)=1/(2a)∫ₓ₋ₐₜˣ⁺ₐₜ1dξ=t（a=2）。')],
+proof:[Q('证明：若 f 在包含闭圆盘 |z−a|≤R 的区域内解析，则 ∮<sub>|z−a|=r</sub>f(z)dz=0（0<r<R）。','证明：f 在闭圆盘及其内部解析，圆周是该单连通区域内的闭曲线。由 Cauchy 积分定理，沿任意此类闭曲线的积分为零。'),Q('证明：若 f 在 z₀ 的去心邻域解析且有界，则 z₀ 是可去奇点。','证明：Laurent 系数 c₋ₙ=(1/2πi)∮ f(z)/(z−z₀)¹⁻ⁿ dz。取半径 r 的小圆且 |f|≤M，则 |c₋ₙ|≤Mrⁿ。令 r→0 得所有 n≥1 的 c₋ₙ=0，Laurent 展开无负次幂项，故 z₀ 可去。')]
+};
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderExam(target,counts,title){const root=document.getElementById(target);root.innerHTML=`<h3>${title}</h3>`;const groups=[['一、单项选择（每题3分）','choice',counts[0]],['二、判断（每题2分）','judge',counts[1]],['三、计算（每题8分）','calc',counts[2]],['四、证明（7分）','proof',counts[3]]];groups.forEach(([label,key,count])=>{const block=document.createElement('div');block.className='exam-section';block.innerHTML=`<h3>${label}</h3>`;shuffle(banks[key]).slice(0,count).forEach((q,i)=>{const item=document.createElement('div');item.className='exam-item';item.innerHTML=`<strong>${i+1}. ${q.text}</strong><details><summary>答案与思路</summary><div class="answer">${q.answer}</div></details>`;block.appendChild(item)});root.appendChild(block)})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active')}));
+renderExam('summary-paper',[5,7,8,1],'按 2022 年 A 卷结构整理的复习卷');
+document.getElementById('generate').addEventListener('click',()=>renderExam('generated-paper',[5,7,8,1],'本次随机试卷｜满分 100 分'));
+document.getElementById('print').addEventListener('click',()=>window.print());
+  </script>
+  <style is:global>
+  .study-guide{--guide-wash:color-mix(in srgb,var(--paper) 82%,var(--ink));padding-bottom:30px}.study-guide .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}.study-guide .tab{border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);padding:7px 12px;font:inherit;cursor:pointer}.study-guide .tab:hover,.study-guide .tab.active{color:var(--accent);border-color:var(--accent)}.study-guide .panel{display:none}.study-guide .panel.active{display:block}.study-guide .card{padding:28px 0;border-bottom:1px solid var(--line)}.study-guide .card h2{margin:0 0 14px;font-size:28px;font-weight:500}.study-guide .card h3{margin:24px 0 8px;font-size:17px;font-weight:600}.study-guide .card p,.study-guide .card li{max-width:860px}.study-guide .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.study-guide .topic{padding:18px;background:var(--paper);border:0}.study-guide .topic h3{margin:0 0 7px;color:var(--accent)}.study-guide .answer,.study-guide .notice{margin:12px 0;padding:12px 16px;background:var(--guide-wash);border-left:3px solid var(--accent);border-radius:0}.study-guide .answer.math{font-family:Cambria,"Times New Roman",serif}.study-guide .muted{color:var(--muted)}.study-guide .exam-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.study-guide .actions{display:flex;gap:10px;flex-wrap:wrap}.study-guide button.primary{padding:9px 14px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);font:inherit;cursor:pointer}.study-guide button.primary:hover{border-color:var(--accent);color:var(--accent)}.study-guide .actions button:not(.primary){padding:9px 14px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.study-guide .exam-section{margin-top:22px}.study-guide .exam-item,.study-guide .paper-question{padding:13px 0;border-top:1px solid var(--line)}.study-guide .exam-item details,.study-guide .paper-question details{margin-top:7px}.study-guide summary{cursor:pointer}.study-guide .exam-item .answer,.study-guide .paper-question .answer{margin-top:10px}.study-guide .study-back{display:inline-block;margin-top:24px;color:var(--accent);text-decoration:none}.study-guide .study-back:hover{text-decoration:underline}.study-guide footer{padding:18px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}@media(max-width:760px){.study-guide .grid{grid-template-columns:1fr}.study-guide .card h2{font-size:24px}}
+  </style>
+</BaseLayout>
+
