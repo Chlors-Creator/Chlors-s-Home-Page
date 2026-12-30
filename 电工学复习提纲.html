@@ -5,7 +5,7 @@
 </style></head><body>
 <aside class="sidebar"><div class="identity"><div class="avatar">电</div><h2>乃春_Chlors</h2><p class="muted">status: study mode<br>workspace: final review</p><p>电工学<br>期末复习提纲</p></div><nav class="side-links"><button class="active" data-tab="knowledge">01 知识点</button><button data-tab="sample">02 期末卷汇总</button><button data-tab="generator">03 题库组卷</button></nav><div class="protocol">STUDY_ARCHIVE<br><span>电工学 // 期末版</span></div></aside>
 <main class="wrap">
-<section id="knowledge" class="panel active">
+<section id="knowledge" style="margin-left:20px" class="panel active">
 <div class="card"><h2>考试范围与使用方法</h2><p>以下按总复习课件给出的第七版教材范围编排：上册第1—5章及第6章变压器；下册第14—17、20、21章。期中前纯电路内容约占总分25%。讲义中列出的非考内容包括：微分/积分电路、滤波电路、非正弦周期电路、功率表；光电器件、场效应管放大电路、互补对称功放、正反馈、射极输出器、放大电路频率特性、有源滤波器、采样保持、数值比较器、数据选择器/分配器、寄存器和555定时器。请以任课教师最新通知为准。</p><p>每章按“概念与规律—列式步骤—典型失分点”复习。看到电路图先标参考方向和已知量；看到逻辑图先识别有效电平、时钟沿和端口功能。</p></div>
 <div class="card"><h2>公式速查</h2><div class="grid"><div><b>基本电路</b><br>欧姆定律 u=Ri；KCL：Σi=0；KVL：Σu=0；P=ui= i²R =u²/R。</div><div><b>暂态</b><br>x(t)=x(∞)+[x(0+)−x(∞)]e^(−t/τ)；τRC=RC，τRL=L/R。</div><div><b>交流</b><br>Z_R=R，Z_L=jωL，Z_C=1/(jωC)；P=UIcosφ，Q=UIsinφ，S=UI。</div><div><b>三相</b><br>Y：UL=√3UP、IL=IP；Δ：UL=UP、IL=√3IP；P=√3ULILcosφ。</div><div><b>变压器</b><br>U1/U2≈N1/N2；I1/I2≈N2/N1；Z′L=(N1/N2)²ZL。</div><div><b>模拟/数字</b><br>IC≈βIB；Au共射≈−β(RC∥RL)/rbe；JK：Q+=JQ̅+K̅Q；D：Q+=D。</div></div><p class="muted">相量、相角和正负号取决于参考方向。公式使用前先确认有效值/峰值、相量约定、负载连接方式和反馈极性。</p></div>
 <div class="card"><h2>第1—2章　电路基本概念、元件与分析方法</h2><div class="grid">
@@ -27,7 +27,7 @@
 </section>
 <section id="sample" class="panel"><div class="card"><h2>期末样卷汇总</h2><p>按《电工学》期末样卷原有分值整理：判断 10×2 分，选择 10×3 分，计算 5×10 分，共 100 分。每题点击“查看答案”展开答案或解题要点。</p><div id="sampleContent"></div></div></section>
 <section id="generator" class="panel"><div class="card"><h2>题库组卷</h2><p>点击按钮后，从自编题库随机抽取题目；组卷结构固定为判断 20 分、选择 30 分、计算 50 分。题目与答案均可逐题展开。</p><div class="toolbar"><button class="action primary" id="makeExam">随机生成一套</button><span class="score" id="examMeta">尚未生成试卷</span></div></div><div id="examContent"></div></section>
-<div class="footer">复习提纲依据所提供的期末样卷及期末总复习课件整理；随机练习题为本页面编写。</div></main>
+</main>
 <script>
 const sample={
 判断:[
