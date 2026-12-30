@@ -1,6 +1,8 @@
 ---
 import guideContent from './content.html?raw';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ExamPaperList from '../../../components/ExamPaperList.astro';
+import examPapers from '../../../data/exam-papers.json';
 ---
 <BaseLayout title="数理方法">
   <header class="report-head">
@@ -8,8 +10,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     <div class="report-meta">FINAL REVIEW<br />复变 · 变换 · 定解问题</div>
   </header>
   <div class="study-guide">
-    <nav class="tabs review-tabs" aria-label="复习板块"><button class="tab active" data-panel="knowledge">01 知识点</button><button class="tab" data-panel="papers">02 期末卷汇总</button><button class="tab" data-panel="generator">03 题库组卷</button></nav>
+    <nav class="tabs review-tabs" aria-label="复习板块"><button class="tab active" data-panel="knowledge">知识点</button><button class="tab" data-panel="papers">期末卷汇总</button><button class="tab" data-panel="generator">题库组卷</button></nav>
     <div set:html={guideContent} />
+    <section id="papers" class="panel"><div class="card"><h2>期末卷汇总</h2><ExamPaperList papers={examPapers.mathMethods} /></div></section>
     <a class="study-back" href="/notes/">返回 04 笔记目录</a>
   </div>
   <script is:inline data-astro-rerun>
@@ -52,7 +55,6 @@ proof:[Q('证明：若 f 在包含闭圆盘 |z−a|≤R 的区域内解析，则
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function renderExam(target,counts,title){const root=document.getElementById(target);root.innerHTML=`<h3>${title}</h3>`;const groups=[['一、单项选择（每题3分）','choice',counts[0]],['二、判断（每题2分）','judge',counts[1]],['三、计算（每题8分）','calc',counts[2]],['四、证明（7分）','proof',counts[3]]];groups.forEach(([label,key,count])=>{const block=document.createElement('div');block.className='exam-section';block.innerHTML=`<h3>${label}</h3>`;shuffle(banks[key]).slice(0,count).forEach((q,i)=>{const item=document.createElement('div');item.className='exam-item';item.innerHTML=`<strong>${i+1}. ${q.text}</strong><details><summary>答案与思路</summary><div class="answer">${q.answer}</div></details>`;block.appendChild(item)});root.appendChild(block)})}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active')}));
-renderExam('summary-paper',[5,7,8,1],'按 2022 年 A 卷结构整理的复习卷');
 document.getElementById('generate').addEventListener('click',()=>renderExam('generated-paper',[5,7,8,1],'本次随机试卷｜满分 100 分'));
 document.getElementById('print').addEventListener('click',()=>window.print());
   </script>

@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExamPaperList from '../../components/ExamPaperList.astro';
+import examPapers from '../../data/exam-papers.json';
 ---
 <BaseLayout title="数学分析（荣誉）I">
   <header class="report-head"><div><p class="eyebrow">STUDY NOTES / 04 / NOTE_001</p><h1>数学分析（荣誉）I</h1></div><div class="report-meta">FINAL REVIEW<br />ANALYSIS · INTEGRATION · SERIES</div></header>
   <div class="notes-page">
-    <nav class="review-tabs" aria-label="数学分析复习内容"><button class="active" data-panel="knowledge">01 知识点</button><button data-panel="archive">02 期末卷汇总</button><button data-panel="builder">03 题库组卷</button></nav>
+    <nav class="review-tabs" aria-label="数学分析复习内容"><button class="active" data-panel="knowledge">知识点</button><button data-panel="archive">期末卷汇总</button><button data-panel="builder">题库组卷</button></nav>
 <section id="knowledge" class="page active"><div class="panel knowledge">
 <h3>一、实数完备性与数列</h3><div class="topic"><b>1. 上确界与确界原理</b><p>若非空集合 S 有上界，则存在最小上界 sup S；下确界同理。证明数列单调有界时，令 L=sup&#123;aₙ&#125;，再用上确界定义证明 aₙ→L。单调递增且有上界、或单调递减且有下界的数列必收敛。</p><p><b>Bolzano–Weierstrass：</b>有界数列必有收敛子列。数列收敛当且仅当它是 Cauchy 数列：任意 ε&gt;0，存在 N，使 m,n&gt;N 时 |aₘ−aₙ|&lt;ε。</p><p><b>limsup / liminf：</b>limsup aₙ=limₙ sup&#123;k≥n&#125;aₖ，liminf aₙ=limₙ inf&#123;k≥n&#125;aₖ。数列收敛当且仅当两者相等且为有限数；有理数在实数中稠密，可构造有理数列使 liminf=0、limsup=1。</p></div>
 <h3>二、函数极限与无穷小</h3><div class="topic"><b>1. 定义与基本运算法则</b><p>x→x₀ 时 f(x)→A 的 ε-δ 定义：任意 ε&gt;0，存在 δ&gt;0，使 0&lt;|x−x₀|&lt;δ 时 |f(x)−A|&lt;ε。x→∞ 的定义把邻域条件替换为 x&gt;M。极限唯一；有极限则局部有界；极限可对和、积、商运算（分母极限非零）。</p><p><b>夹逼定理：</b>g≤f≤h 且 g,h→A，则 f→A。<b>复合极限：</b>内层趋于定义点且外层在该点连续时可复合。左右极限都存在且相等才有双侧极限。</p><b>2. 常见等价无穷小与展开</b><p>x→0：sin x∼x，tan x∼x，1−cos x∼x²/2，ln(1+x)∼x，eˣ−1∼x，(1+x)^α−1∼αx。Taylor：eˣ=1+x+x²/2+o(x²)；sin x=x−x³/6+o(x³)；cos x=1−x²/2+o(x²)；ln(1+x)=x−x²/2+o(x²)。等价无穷小替换可用于乘除；加减相消时必须保留足够高阶项。</p><p><b>典型方法：</b>因式分解或有理化；通分后比较主导项；取对数处理幂指式；构造 Riemann 和；用单调性、夹逼或 Taylor 余项控制误差。</p></div>
@@ -18,34 +20,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <h3>十、证明与计算题通用检查表</h3><div class="topic"><ol><li>先确认定理条件：连续、可导、单调、有界、非负、绝对可积分别不能混用。</li><li>极限题写主导项或明确估计；积分换元写变量关系、微分和新区间。</li><li>级数题先查通项，再说明判别法适用理由；反常积分逐端点逐侧讨论。</li><li>“含绝对和条件”必须明确写出原级数结论和绝对值级数结论。</li><li>证明可积常用振幅和；证明函数可导/不可导需用定义、定理必要条件或反例。</li><li>最终检查端点、参数范围、符号与结论是否覆盖全部情形。</li></ol></div>
 </div></section>
 
-<section id="archive" class="page"><div class="panel"><h2>02　期末卷汇总</h2><p class="sub">2024级《数学分析（荣誉）I》A卷（2025-01-07）。答案依据同目录参考解答整理为逐题提示；点击题目展开。</p><div class="paper-meta"><span>填空 20</span><span>选择 12</span><span>解答 16</span><span>计算 24</span><span>证明 8</span><span>反常积分 12</span><span>极限 8</span><span>合计 100 分</span></div>
-<div id="archive-list"></div></div></section>
+<section id="archive" class="page"><div class="panel"><h2>期末卷汇总</h2><ExamPaperList papers={examPapers.mathAnalysis} /></div></section>
 
-<section id="builder" class="page"><div class="panel"><h2>03　题库组卷</h2><p class="sub">点击后从各题型题库随机抽取一题，按样卷七大题分值生成 100 分卷。每题答案可单独展开；再点一次会重新抽题。</p><div class="notice">组卷分值：4×5 + 3×4 + 8×2 + 8×3 + 8 + 12 + 8 = 100 分。题目为本页自编练习，覆盖相同题型和主要考点。</div><div class="actions"><button id="generate">随机生成一套</button><button class="secondary" id="toggle-all">展开全部答案</button></div><div id="paper"></div></div></section>
+<section id="builder" class="page"><div class="panel"><h2>题库组卷</h2><p class="sub">点击后从各题型题库随机抽取一题，按样卷七大题分值生成 100 分卷。每题答案可单独展开；再点一次会重新抽题。</p><div class="notice">组卷分值：4×5 + 3×4 + 8×2 + 8×3 + 8 + 12 + 8 = 100 分。题目为本页自编练习，覆盖相同题型和主要考点。</div><div class="actions"><button id="generate">随机生成一套</button><button class="secondary" id="toggle-all">展开全部答案</button></div><div id="paper"></div></div></section>
     <a class="study-back" href="/notes/">返回 04 笔记目录</a>
   </div>
   <script is:inline>
-const archive=[
-['1（4分）','举出一个在 [0,1] 上 Riemann 可积但不存在原函数的函数。','Thomae 函数（有理点取 1/q，既约分母为 q；无理点取 0）是标准例子。它有界且间断点集为有理数，故 Riemann 可积；若为导函数则须满足 Darboux 性质，而该函数不满足。'],
-['2（4分）','原卷给出含 ln(1+tanᵇt) 的积分无穷小关系，求其中常数 a,b。','参考解答：a=1/2，b=4。方法是用 tan t∼t、ln(1+u)∼u 比较积分的首项与指定无穷小阶。'],
-['3（4分）','{rₙ} 是 (0,1) 中有理数构成的数列，求 liminf rₙ 与 limsup rₙ。','有理数在 (0,1) 稠密，可分别选取趋于 0 和趋于 1 的子列；因此 liminf=0，limsup=1。'],
-['4（4分）','计算 ∫₀∞ dx/(1+eˣ)。','令 u=e⁻ˣ，则积分化为 ∫₀¹du/(1+u)=ln 2。'],
-['5（4分）','计算 limₙ→∞ Σₖ₌₁ⁿ 1/(n+k)。','这是 Riemann 和：(1/n)Σₖ₌₁ⁿ 1/(1+k/n) → ∫₀¹ dx/(1+x)=ln 2。'],
-['6（3分）','四个级数中选收敛者：A Σ ln(1+1/n)，B Σ(-1)ⁿn/(n+1)，C Σ(-1)ⁿcos n/n，D Σ ln n/n。','选 C。项趋零，且 Σ cos n/n 由 Dirichlet 判别收敛（部分和有界，1/n 单调趋零）。A、D 发散，B 通项不趋零。'],
-['7（3分）','有界函数在 [a,b] 上全部间断点可列，必 Riemann 可积吗？','必可积。可列集测度为零，应用 Lebesgue 可积判别定理。'],
-['8（3分）','f∈C[1,∞)，且 ∫₁∞f(x)dx 收敛。下列命题：①f≥0 时 ∫₁∞f² 收敛；②f 有界时必收敛；③f 单调时必收敛。问正确个数。','恰 1 个（①）。f 连续且非负、积分有限可推出尾部趋零并在尾部小于 1，因而 f²≤f；②、③均不能仅凭所给条件推出。'],
-['9（3分）','f∈C²[-1,1]，f″(x)>0 且 |f(x)|≤x²。判断 ∫₋₁¹ f(x)dx 符号。','严格大于 0。由 |f(0)|≤0 得 f(0)=0；严格凸函数图像在切线之上，积分对称相加为正（亦可由凸性及端点约束推出）。'],
-['10（8分）','判断级数 Σₙ₌₁∞ (2n)!/n! 的敛散性。','令 aₙ=(2n)!/n!。aₙ₊₁/aₙ=(2n+2)(2n+1)/(n+1)=2(2n+1)→∞，尤其通项不趋于 0；级数发散。'],
-['11（8分）','求直线 x/a+y/b=1（a,b>0）与坐标轴围成区域面积。','第一象限边界 y=b(1−x/a)，0≤x≤a。面积 ∫₀ᵃb(1−x/a)dx=ab/2。'],
-['12（8分）','计算原卷中含 cos⁴x/(1+2ˣ) 的定积分。','用 x 与 −x 配对，并利用 1/(1+2ˣ)+1/(1+2⁻ˣ)=1，将积分化为标准 Wallis 积分；参考解答结果为 3π/16。'],
-['13（8分）','计算 ∫₀¹ x/√(1−x²) dx。','令 u=1−x²，du=−2x dx，积分=[−√(1−x²)]₀¹=1。'],
-['14（8分）','讨论 Σₙ₌₂∞ (-1)ⁿ/[n+(-1)ⁿ] 的敛散性（绝对或条件）。','写成 (-1)ⁿ/n + O(1/n²)。交错调和主项收敛，误差绝对收敛，所以原级数收敛；其绝对值与 1/n 同阶，绝对值级数发散，故条件收敛。'],
-['15（8分）','若任意 ε>0，存在 Riemann 可积 g，使得对所有 x∈[a,b] 有 |f(x)−g(x)|<ε。证明 f Riemann 可积。','先由一次逼近知 f 有界。给定 ε，取可积 g 使 |f−g|<ε/[4(b−a)]。选分割令 g 的振幅和 Σωᵢ(g)Δxᵢ<ε/2。每个小区间上 ωᵢ(f)≤ωᵢ(g)+2ε/[4(b−a)]，故 f 的振幅和小于 ε；由 Darboux 判别 f 可积。'],
-['16（12分）','讨论 ∫₀∞ e^{cos x} sin x / xᵅ dx（α>0）的敛散性，区分绝对与条件收敛。','0 附近 integrand 与 x^{1−α} 同阶，故局部收敛当且仅当 α<2，且局部绝对收敛。无穷远处 e^{cos x}sin x 是有界周期函数、原函数有界；Dirichlet 判别给 α>0 时收敛。绝对值积分与 ∫₁∞|sin x|/xᵅ 同敛散：α>1 绝对收敛，0<α≤1 非绝对。因此 0<α≤1 条件收敛，1<α<2 绝对收敛，α≥2 发散。'],
-['17（8分）','设原卷定义积分数列 Iₙ，求 limₙ→∞ Iₙ。','参考解答作代换后将 Iₙ 写成 ln 2 加一个趋于 0 的积分项；对余项用 0≤ln(1+nt)≤nt 及积分估计夹逼到 0。故极限为 ln 2。']
-];
 const titleMap=[['一、填空题','每小题4分，共20分'],['二、单项选择题','每小题3分，共12分'],['三、解答题','每小题8分，共16分'],['四、计算题','每小题8分，共24分'],['五、证明题','本题8分'],['六、反常积分','本题12分'],['七、极限','本题8分']];
-document.querySelector('#archive-list').innerHTML=archive.map(([n,q,a])=>`<details class="exam-q"><summary>${n}　${q}</summary><div class="answer">${a}</div></details>`).join('');
 const bank=[
 {s:4,group:0,items:[['在 [0,1] 上举出 Riemann 可积但不存在原函数的函数。','取阶跃函数 f(x)=0（x<1/2），f(x)=1（x≥1/2）。它 Riemann 可积，但若是导函数将违反导函数 Darboux 性质。'],['求 limₓ→0 ∫₀ˣ ln(1+t²)dt / x³。','ln(1+t²)∼t²，故积分∼x³/3，极限为 1/3。']]},
 {s:4,group:0,items:[['求 liminf、limsup：{rₙ} 为 (0,1) 内有理数列，且每个有理数都出现无穷多次。','稠密性保证任意靠近 0、1 的有理数可无限次出现，因此 liminf=0，limsup=1。'],['计算 limₙ→∞ (1/n)Σₖ₌₁ⁿ k/n。','这是 ∫₀¹x dx 的 Riemann 和，极限为 1/2。']]},

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExamPaperList from '../../components/ExamPaperList.astro';
+import examPapers from '../../data/exam-papers.json';
 import content from '../../data/physics-ii.html?raw';
 ---
 <BaseLayout title="大学物理 II">
@@ -8,8 +10,11 @@ import content from '../../data/physics-ii.html?raw';
     <div class="report-meta">COURSE NOTES<br />ELECTROMAGNETISM · WAVES · OPTICS</div>
   </header>
   <div class="study-guide">
-    <nav class="review-tabs" aria-label="大学物理复习内容"><button class="active" data-panel="knowledge">01 知识点</button><button data-panel="archive">02 期末卷汇总</button><button data-panel="generator">03 题库组卷</button></nav>
-    <div class="study-page" set:html={content} />
+    <nav class="review-tabs" aria-label="大学物理复习内容"><button class="active" data-panel="knowledge">知识点</button><button data-panel="archive">期末卷汇总</button><button data-panel="generator">题库组卷</button></nav>
+    <div class="study-page">
+      <div set:html={content} />
+      <section class="section" id="archive"><div class="section-head"><div><div class="kicker">PAST PAPERS</div><h2>期末卷汇总</h2></div></div><ExamPaperList papers={examPapers.physicsII} /></section>
+    </div>
     <a class="study-back" href="/notes/">返回 04 笔记目录</a>
   </div>
   <script is:inline data-astro-rerun>
