@@ -42,7 +42,11 @@
 }
 
 #knowledge {
-  margin-left: 10px;
+  margin-left: 0;
+}
+
+#knowledge > * {
+  margin-left: 20px;
 }
 
 #knowledge > * {
