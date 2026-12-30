@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExamPaperList from '../../components/ExamPaperList.astro';
+import examPapers from '../../data/exam-papers.json';
+---
+<BaseLayout title="大学物理 II 期末卷汇总">
+  <header class="report-head">
+    <div><p class="eyebrow">STUDY NOTES / 04 / NOTE_002</p><h1>大学物理 II · 期末卷汇总</h1></div>
+    <div class="report-meta">PAST PAPERS<br />ELECTROMAGNETISM · WAVES · OPTICS</div>
+  </header>
+  <div class="study-guide">
+    <nav class="review-tabs" aria-label="大学物理复习内容">
+      <a class="review-tab-link" href="/notes/physics-ii/">知识点</a>
+      <a class="review-tab-link" href="/notes/physics-ii-exams/" aria-current="page">期末卷汇总</a>
+      <a class="review-tab-link" href="/notes/physics-ii/#generator">题库组卷</a>
+    </nav>
+    <div class="study-page">
+      <section class="section active" id="archive">
+        <div class="section-head"><div><div class="kicker">PAST PAPERS</div><h2>期末卷汇总</h2></div></div>
+        <ExamPaperList papers={examPapers.physicsII} />
+      </section>
+    </div>
+    <a class="study-back" href="/notes/physics-ii/">返回大学物理 II</a>
+  </div>
+  <style is:global>
+    .review-tabs .review-tab-link { display: inline-flex; align-items: center; padding: 10px 14px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
+    .review-tabs .review-tab-link:hover { color: var(--ink); }
+    .review-tabs .review-tab-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+    .study-page .section { margin: 0 0 68px; }
+    .study-page .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 22px; padding: 27px 0 12px; border-bottom: 1px solid var(--ink); }
+    .study-page .kicker { font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+    .study-page .section h2 { font-size: 30px; font-weight: 500; margin: 6px 0 0; }
+    @media (max-width: 760px) { .study-page .section-head { display: block; } }
+  </style>
+</BaseLayout>
