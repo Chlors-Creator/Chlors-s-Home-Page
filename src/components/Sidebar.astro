@@ -32,20 +32,24 @@ const isActive = (prefix: string) => path === prefix || path.startsWith(`${prefi
       04 歌单
       <span class={isActive('/playlists') ? 'is-active' : ''}>● {isActive('/playlists') ? 'Active' : 'Idle'}</span>
     </a>
+    <a href="/notes/" data-astro-prefetch="viewport">
+      05 笔记
+      <span class={isActive('/notes') ? 'is-active' : ''}>● {isActive('/notes') ? 'Active' : 'Idle'}</span>
+    </a>
     <a href="/journal/" data-astro-prefetch="viewport">
-      05 日志
+      06 日志
       <span class={isActive('/journal') ? 'is-active' : ''}>● {isActive('/journal') ? 'Active' : 'Idle'}</span>
     </a>
     <a href="/links/" data-astro-prefetch="viewport">
-      06 友链
+      07 友链
       <span class={isActive('/links') ? 'is-active' : ''}>● {isActive('/links') ? 'Active' : 'Idle'}</span>
     </a>
     <a href="/about/" data-astro-prefetch="viewport">
-      07 关于
+      08 关于
       <span class={isActive('/about') ? 'is-active' : ''}>● {isActive('/about') ? 'Active' : 'Idle'}</span>
     </a>
     <a href="/console/" data-astro-prefetch="viewport">
-      08 控制台
+      09 控制台
       <span class={isActive('/console') ? 'is-active' : ''}>● {isActive('/console') ? 'Active' : 'Idle'}</span>
     </a>
   </nav>
