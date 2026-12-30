@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="数学分析（荣誉）I">
+  <header class="report-head"><div><p class="eyebrow">STUDY NOTES / 04.1</p><h1>数学分析（荣誉）I</h1></div><div class="report-meta"><a href="/notes/">← 返回笔记</a><br />FINAL REVIEW</div></header>
+  <div class="notes-page">
+<section id="knowledge" class="page active"><div class="panel knowledge"><h2>01　知识点</h2><p class="sub">按《数学分析（荣誉）I》期末卷中出现的极限、连续、微分、积分、级数与反常积分等内容，补充定义、定理、公式和常见解题步骤。</p>
+<h3>一、实数完备性与数列</h3><div class="topic"><b>1. 上确界与确界原理</b><p>若非空集合 S 有上界，则存在最小上界 sup S；下确界同理。证明数列单调有界时，令 L=sup&#123;aₙ&#125;，再用上确界定义证明 aₙ→L。单调递增且有上界、或单调递减且有下界的数列必收敛。</p><p><b>Bolzano–Weierstrass：</b>有界数列必有收敛子列。数列收敛当且仅当它是 Cauchy 数列：任意 ε&gt;0，存在 N，使 m,n&gt;N 时 |aₘ−aₙ|&lt;ε。</p><p><b>limsup / liminf：</b>limsup aₙ=limₙ sup&#123;k≥n&#125;aₖ，liminf aₙ=limₙ inf&#123;k≥n&#125;aₖ。数列收敛当且仅当两者相等且为有限数；有理数在实数中稠密，可构造有理数列使 liminf=0、limsup=1。</p></div>
+<h3>二、函数极限与无穷小</h3><div class="topic"><b>1. 定义与基本运算法则</b><p>x→x₀ 时 f(x)→A 的 ε-δ 定义：任意 ε&gt;0，存在 δ&gt;0，使 0&lt;|x−x₀|&lt;δ 时 |f(x)−A|&lt;ε。x→∞ 的定义把邻域条件替换为 x&gt;M。极限唯一；有极限则局部有界；极限可对和、积、商运算（分母极限非零）。</p><p><b>夹逼定理：</b>g≤f≤h 且 g,h→A，则 f→A。<b>复合极限：</b>内层趋于定义点且外层在该点连续时可复合。左右极限都存在且相等才有双侧极限。</p><b>2. 常见等价无穷小与展开</b><p>x→0：sin x∼x，tan x∼x，1−cos x∼x²/2，ln(1+x)∼x，eˣ−1∼x，(1+x)^α−1∼αx。Taylor：eˣ=1+x+x²/2+o(x²)；sin x=x−x³/6+o(x³)；cos x=1−x²/2+o(x²)；ln(1+x)=x−x²/2+o(x²)。等价无穷小替换可用于乘除；加减相消时必须保留足够高阶项。</p><p><b>典型方法：</b>因式分解或有理化；通分后比较主导项；取对数处理幂指式；构造 Riemann 和；用单调性、夹逼或 Taylor 余项控制误差。</p></div>
+<h3>三、连续函数</h3><div class="topic"><b>连续与间断</b><p>f 在 x₀ 连续等价于 limₓ→x₀f(x)=f(x₀)。可去间断：有限极限存在但函数值不匹配；跳跃间断：左右极限有限但不同；第二类间断：至少一侧极限不存在或无穷。连续函数的和、积、商（分母非零）及连续复合仍连续。</p><b>闭区间连续函数定理</b><ul><li>有界性与最值定理：连续函数在 [a,b] 上有界并取到最大最小值。</li><li>介值定理：f(a) 与 f(b) 之间的任意值都被取到；若 f(a)f(b)&lt;0，则存在根。</li><li>一致连续：∀ε&gt;0，存在一个 δ&gt;0 对所有 x,y∈[a,b] 同时成立 |x−y|&lt;δ⇒|f(x)−f(y)|&lt;ε。闭区间上的连续函数一致连续。</li></ul><p>证明根存在用介值定理；证明有界/取极值直接引用闭区间定理；一致连续题目需突出 δ 与点 x 无关。</p></div>
+<h3>四、导数、微分与中值定理</h3><div class="topic"><b>1. 导数和运算法则</b><p>f′(x₀)=limₕ→0[f(x₀+h)−f(x₀)]/h。可导必连续，反之不成立。乘积：(fg)′=f′g+fg′；商法则按常规；链式法则 (f∘g)′=f′(g)g′。反函数在 f′≠0 时有 (f⁻¹)′=1/f′(f⁻¹)。</p><p>常见导数：xᵅ→αxᵅ⁻¹，eˣ→eˣ，ln x→1/x，sin x→cos x，cos x→−sin x，arctan x→1/(1+x²)。高阶导数、隐函数求导和参数方程按链式法则逐次计算。</p><b>2. 三个中值定理</b><ul><li>Rolle：f 连续于 [a,b]、可导于 (a,b)、f(a)=f(b)，则某 ξ 有 f′(ξ)=0。</li><li>Lagrange：f(b)−f(a)=f′(ξ)(b−a)。用于单调性、增量估计、证明不等式及唯一性。</li><li>Cauchy：在相应连续可导条件下，[f(b)−f(a)]/[g(b)−g(a)]=f′(ξ)/g′(ξ)。可用于洛必达法则的证明和比值估计。</li></ul><p><b>导函数 Darboux 性质：</b>导函数即使不连续，也具有介值性；因此有跳跃的阶跃函数不可能是某函数的导数。</p><b>3. Taylor 公式</b><p>若 f 在邻域内足够可导，f(x)=Σₖ₌₀ⁿ f⁽ᵏ⁾(a)(x−a)ᵏ/k!+Rₙ。Peano 余项 Rₙ=o((x−a)ⁿ)；Lagrange 余项 Rₙ=f⁽ⁿ⁺¹⁾(ξ)(x−a)ⁿ⁺¹/(n+1)!。求极限时展开到首个非零项。</p><p><b>凸性：</b>f″≥0 推出凸，切线在图像下方；f″≤0 推出凹。严格凸函数与其切线除切点外严格分离，可用于积分符号和不等式。</p></div>
+<h3>五、Riemann 积分与可积性</h3><div class="topic"><b>1. 定义与判别</b><p>分割 P:a=x₀&lt;…&lt;xₙ=b，网格 |P|=max Δxᵢ。上和 U(P,f)=ΣMᵢΔxᵢ，下和 L(P,f)=ΣmᵢΔxᵢ。有界 f Riemann 可积当且仅当任意 ε&gt;0 存在 P 使 U−L=ΣωᵢΔxᵢ&lt;ε；等价地，所有标记 Riemann 和在网格趋零时有相同极限。</p><p><b>Lebesgue 判别定理：</b>有界函数在 [a,b] 上 Riemann 可积，当且仅当其间断点集合测度为零。因此连续函数、有限/可列个间断点的有界函数可积；Dirichlet 函数（有理取 1、无理取 0）不可积。Thomae 函数可积但无原函数。</p><b>2. 常用性质</b><ul><li>可积函数有界；有限个点的函数值改变不改变积分。</li><li>线性、区间可加性、保序性：f≤g ⇒ ∫f≤∫g；|∫f|≤∫|f|。</li><li>连续函数可积；单调函数可积；有界且只有零测度间断集则可积。</li><li>若 f 可积且 φ 连续，则 φ∘f 可积；若 f,g 可积，则 fg、|f| 可积。</li></ul><b>3. 积分平均值</b><p>若 f 连续，则存在 ξ∈[a,b] 使 ∫ₐᵇf(x)dx=f(ξ)(b−a)。若 f 连续、g 不变号，则存在 ξ 使 ∫fg=f(ξ)∫g。</p></div>
+<h3>六、微积分基本定理与积分计算</h3><div class="topic"><b>Newton–Leibniz</b><p>若 f 连续，F(x)=∫ₐˣf(t)dt 可导且 F′=f；若 F′=f，则 ∫ₐᵇf=F(b)−F(a)。变上限积分求导：d/dx∫_&#123;α(x)&#125;^&#123;β(x)&#125;f(t)dt=f(β)β′−f(α)α′。</p><b>积分技巧</b><ul><li>换元：x=φ(t)，同时变换微分与上下限；瑕积分换元需检查端点对应。</li><li>分部积分：∫u dv=uv−∫v du。常用在多项式×指数/三角/对数函数。</li><li>对称性：偶函数 ∫₋ₐᵃf=2∫₀ᵃf；奇函数积分为 0。用 x↦a−x 或 x↦−x 配对处理分母变换。</li><li>三角代换、部分分式、有理化；先辨认结构再选方法。</li></ul><b>几何公式</b><p>曲线 y=f(x) 的弧长：L=∫ₐᵇ√(1+[f′(x)]²)dx。绕 x 轴旋转体体积：V=π∫ₐᵇ[f(x)]²dx；表面积：S=2π∫ₐᵇ|f(x)|√(1+[f′(x)]²)dx。面积按上函数减下函数积分。</p></div>
+<h3>七、数项级数</h3><div class="topic"><b>1. 基础</b><p>Σaₙ 收敛的必要条件是 aₙ→0。绝对收敛 Σ|aₙ| 收敛并推出 Σaₙ 收敛；收敛但非绝对收敛称条件收敛。有限项不影响敛散性。</p><b>2. 正项级数判别</b><ul><li>直接比较：0≤aₙ≤bₙ 且 Σbₙ 收敛 ⇒ Σaₙ 收敛；若 aₙ≥bₙ 且 Σbₙ 发散，则 Σaₙ 发散。</li><li>极限比较：aₙ/bₙ→c∈(0,∞)，两级数同敛散。若比值趋 0，只可由 b 收敛推出 a 收敛，不能反向。</li><li>比值判别：lim aₙ₊₁/aₙ=L；L&lt;1 收敛，L&gt;1 发散，L=1 无结论。</li><li>根值判别：lim ⁿ√aₙ=L；L&lt;1 收敛，L&gt;1 发散，L=1 无结论。</li><li>积分判别：正、连续、递减 f，Σf(n) 与 ∫f 同敛散。p 级数 Σ1/nᵖ 当 p&gt;1 收敛。</li></ul><b>3. 交错与一般项级数</b><p>Leibniz：bₙ↓0 时 Σ(−1)ⁿbₙ 收敛，余项绝对值不超过首个遗漏项。绝对收敛后无需另判；否则单独判断原级数收敛性与绝对值级数。Dirichlet：部分和有界且单调趋零因子相乘的级数收敛。Abel：收敛级数乘单调有界数列仍收敛。</p><p><b>常见陷阱：</b>通项趋零不保证级数收敛；比值判别等于 1 无结论；交错项仅趋零但不单调时不能直接用 Leibniz。</p></div>
+<h3>八、反常积分</h3><div class="topic"><b>1. 定义和拆分</b><p>无穷区间积分按极限定义，如 ∫ₐ∞f=lim_&#123;R→∞&#125;∫ₐᴿf。瑕点 c 处必须拆成 ∫ₐᶜ 与 ∫ᶜᵇ 两个单侧积分分别收敛才整体收敛；不能依靠两侧抵消。端点无穷和内部瑕点均按此处理。</p><b>2. p 型判别</b><p>∫₀¹x⁻ᵖdx 当 p&lt;1 收敛；∫₁∞x⁻ᵖdx 当 p&gt;1 收敛。端点处若 f(x)∼C|x−c|⁻ᵖ，可用等价比较；等价比较要求被积函数最终非负或按绝对值比较。</p><b>3. 振荡积分</b><p>Dirichlet 积分判别：F(x)=∫ₐˣf(t)dt 有界，g 单调趋 0，则 ∫fg 收敛。典型 ∫₁∞sin x/xᵅ 对 α&gt;0 收敛；绝对收敛需 α&gt;1，故 0&lt;α≤1 条件收敛。分析 0 点需另行检查，如 sin x·x⁻ᵅ 在 0 附近与 x^&#123;1−α&#125; 同阶，局部收敛要求 α&lt;2。</p><p><b>绝对收敛：</b>若 ∫|f| 收敛则 ∫f 收敛。判断参数积分时先逐个端点找局部主阶，再合并所有参数限制。</p></div>
+<h3>九、函数列、积分极限与参数估计</h3><div class="topic"><p>函数列 fₙ→f 点态收敛是对每个固定 x 的收敛；一致收敛要求 supₓ|fₙ−f|→0。连续函数列的一致极限连续；若 fₙ 连续且一致收敛，常可交换极限与定积分。仅点态收敛一般不能交换极限和积分。</p><p>证明积分极限：尝试一致收敛；或给出被积函数统一上界并用支配收敛思想；或变量代换固定区间，再用夹逼、单调性和估计。考试证明要写清楚误差如何趋于 0，而不能只写“由极限定理”。</p></div>
+<h3>十、证明与计算题通用检查表</h3><div class="topic"><ol><li>先确认定理条件：连续、可导、单调、有界、非负、绝对可积分别不能混用。</li><li>极限题写主导项或明确估计；积分换元写变量关系、微分和新区间。</li><li>级数题先查通项，再说明判别法适用理由；反常积分逐端点逐侧讨论。</li><li>“含绝对和条件”必须明确写出原级数结论和绝对值级数结论。</li><li>证明可积常用振幅和；证明函数可导/不可导需用定义、定理必要条件或反例。</li><li>最终检查端点、参数范围、符号与结论是否覆盖全部情形。</li></ol></div>
+</div></section>
+
+<section id="archive" class="page"><div class="panel"><h2>02　期末卷汇总</h2><p class="sub">2024级《数学分析（荣誉）I》A卷（2025-01-07）。答案依据同目录参考解答整理为逐题提示；点击题目展开。</p><div class="paper-meta"><span>填空 20</span><span>选择 12</span><span>解答 16</span><span>计算 24</span><span>证明 8</span><span>反常积分 12</span><span>极限 8</span><span>合计 100 分</span></div>
+<div id="archive-list"></div></div></section>
+
+<section id="builder" class="page"><div class="panel"><h2>03　题库组卷</h2><p class="sub">点击后从各题型题库随机抽取一题，按样卷七大题分值生成 100 分卷。每题答案可单独展开；再点一次会重新抽题。</p><div class="notice">组卷分值：4×5 + 3×4 + 8×2 + 8×3 + 8 + 12 + 8 = 100 分。题目为本页自编练习，覆盖相同题型和主要考点。</div><div class="actions"><button id="generate">随机生成一套</button><button class="secondary" id="toggle-all">展开全部答案</button></div><div id="paper"></div></div></section>
+  </div>
+  <script is:inline>
+const archive=[
+['1（4分）','举出一个在 [0,1] 上 Riemann 可积但不存在原函数的函数。','Thomae 函数（有理点取 1/q，既约分母为 q；无理点取 0）是标准例子。它有界且间断点集为有理数，故 Riemann 可积；若为导函数则须满足 Darboux 性质，而该函数不满足。'],
+['2（4分）','原卷给出含 ln(1+tanᵇt) 的积分无穷小关系，求其中常数 a,b。','参考解答：a=1/2，b=4。方法是用 tan t∼t、ln(1+u)∼u 比较积分的首项与指定无穷小阶。'],
+['3（4分）','{rₙ} 是 (0,1) 中有理数构成的数列，求 liminf rₙ 与 limsup rₙ。','有理数在 (0,1) 稠密，可分别选取趋于 0 和趋于 1 的子列；因此 liminf=0，limsup=1。'],
+['4（4分）','计算 ∫₀∞ dx/(1+eˣ)。','令 u=e⁻ˣ，则积分化为 ∫₀¹du/(1+u)=ln 2。'],
+['5（4分）','计算 limₙ→∞ Σₖ₌₁ⁿ 1/(n+k)。','这是 Riemann 和：(1/n)Σₖ₌₁ⁿ 1/(1+k/n) → ∫₀¹ dx/(1+x)=ln 2。'],
+['6（3分）','四个级数中选收敛者：A Σ ln(1+1/n)，B Σ(-1)ⁿn/(n+1)，C Σ(-1)ⁿcos n/n，D Σ ln n/n。','选 C。项趋零，且 Σ cos n/n 由 Dirichlet 判别收敛（部分和有界，1/n 单调趋零）。A、D 发散，B 通项不趋零。'],
+['7（3分）','有界函数在 [a,b] 上全部间断点可列，必 Riemann 可积吗？','必可积。可列集测度为零，应用 Lebesgue 可积判别定理。'],
+['8（3分）','f∈C[1,∞)，且 ∫₁∞f(x)dx 收敛。下列命题：①f≥0 时 ∫₁∞f² 收敛；②f 有界时必收敛；③f 单调时必收敛。问正确个数。','恰 1 个（①）。f 连续且非负、积分有限可推出尾部趋零并在尾部小于 1，因而 f²≤f；②、③均不能仅凭所给条件推出。'],
+['9（3分）','f∈C²[-1,1]，f″(x)>0 且 |f(x)|≤x²。判断 ∫₋₁¹ f(x)dx 符号。','严格大于 0。由 |f(0)|≤0 得 f(0)=0；严格凸函数图像在切线之上，积分对称相加为正（亦可由凸性及端点约束推出）。'],
+['10（8分）','判断级数 Σₙ₌₁∞ (2n)!/n! 的敛散性。','令 aₙ=(2n)!/n!。aₙ₊₁/aₙ=(2n+2)(2n+1)/(n+1)=2(2n+1)→∞，尤其通项不趋于 0；级数发散。'],
+['11（8分）','求直线 x/a+y/b=1（a,b>0）与坐标轴围成区域面积。','第一象限边界 y=b(1−x/a)，0≤x≤a。面积 ∫₀ᵃb(1−x/a)dx=ab/2。'],
+['12（8分）','计算原卷中含 cos⁴x/(1+2ˣ) 的定积分。','用 x 与 −x 配对，并利用 1/(1+2ˣ)+1/(1+2⁻ˣ)=1，将积分化为标准 Wallis 积分；参考解答结果为 3π/16。'],
+['13（8分）','计算 ∫₀¹ x/√(1−x²) dx。','令 u=1−x²，du=−2x dx，积分=[−√(1−x²)]₀¹=1。'],
+['14（8分）','讨论 Σₙ₌₂∞ (-1)ⁿ/[n+(-1)ⁿ] 的敛散性（绝对或条件）。','写成 (-1)ⁿ/n + O(1/n²)。交错调和主项收敛，误差绝对收敛，所以原级数收敛；其绝对值与 1/n 同阶，绝对值级数发散，故条件收敛。'],
+['15（8分）','若任意 ε>0，存在 Riemann 可积 g，使得对所有 x∈[a,b] 有 |f(x)−g(x)|<ε。证明 f Riemann 可积。','先由一次逼近知 f 有界。给定 ε，取可积 g 使 |f−g|<ε/[4(b−a)]。选分割令 g 的振幅和 Σωᵢ(g)Δxᵢ<ε/2。每个小区间上 ωᵢ(f)≤ωᵢ(g)+2ε/[4(b−a)]，故 f 的振幅和小于 ε；由 Darboux 判别 f 可积。'],
+['16（12分）','讨论 ∫₀∞ e^{cos x} sin x / xᵅ dx（α>0）的敛散性，区分绝对与条件收敛。','0 附近 integrand 与 x^{1−α} 同阶，故局部收敛当且仅当 α<2，且局部绝对收敛。无穷远处 e^{cos x}sin x 是有界周期函数、原函数有界；Dirichlet 判别给 α>0 时收敛。绝对值积分与 ∫₁∞|sin x|/xᵅ 同敛散：α>1 绝对收敛，0<α≤1 非绝对。因此 0<α≤1 条件收敛，1<α<2 绝对收敛，α≥2 发散。'],
+['17（8分）','设原卷定义积分数列 Iₙ，求 limₙ→∞ Iₙ。','参考解答作代换后将 Iₙ 写成 ln 2 加一个趋于 0 的积分项；对余项用 0≤ln(1+nt)≤nt 及积分估计夹逼到 0。故极限为 ln 2。']
+];
+const titleMap=[['一、填空题','每小题4分，共20分'],['二、单项选择题','每小题3分，共12分'],['三、解答题','每小题8分，共16分'],['四、计算题','每小题8分，共24分'],['五、证明题','本题8分'],['六、反常积分','本题12分'],['七、极限','本题8分']];
+document.querySelector('#archive-list').innerHTML=archive.map(([n,q,a])=>`<details class="exam-q"><summary>${n}　${q}</summary><div class="answer">${a}</div></details>`).join('');
+const bank=[
+{s:4,group:0,items:[['在 [0,1] 上举出 Riemann 可积但不存在原函数的函数。','取阶跃函数 f(x)=0（x<1/2），f(x)=1（x≥1/2）。它 Riemann 可积，但若是导函数将违反导函数 Darboux 性质。'],['求 limₓ→0 ∫₀ˣ ln(1+t²)dt / x³。','ln(1+t²)∼t²，故积分∼x³/3，极限为 1/3。']]},
+{s:4,group:0,items:[['求 liminf、limsup：{rₙ} 为 (0,1) 内有理数列，且每个有理数都出现无穷多次。','稠密性保证任意靠近 0、1 的有理数可无限次出现，因此 liminf=0，limsup=1。'],['计算 limₙ→∞ (1/n)Σₖ₌₁ⁿ k/n。','这是 ∫₀¹x dx 的 Riemann 和，极限为 1/2。']]},
+{s:4,group:0,items:[['计算 ∫₀∞ dx/(1+eˣ)。','令 u=e⁻ˣ，得 ∫₀¹du/(1+u)=ln 2。'],['计算 ∫₀¹ ln(1+x)dx。','原函数为 (1+x)ln(1+x)−(1+x)，代入得 2ln 2−1。']]},
+{s:4,group:0,items:[['计算 limₙ→∞ Σₖ₌₁ⁿ 1/(n+2k)。','化为 (1/n)Σ 1/(1+2k/n)，趋于 ∫₀¹ dx/(1+2x)=½ln 3。'],['求 limₙ→∞ n(sin(1/n)−1/n)。','Taylor 展开 sin x=x−x³/6+o(x³)，结果为 0。']]},
+{s:4,group:0,items:[['计算 ∫₀¹ dx/(1+x)。','原函数 ln(1+x)，积分为 ln 2。'],['计算 limₙ→∞ (1/n)Σₖ₌₁ⁿ (k/n)²。','趋于 ∫₀¹x²dx=1/3。']]},
+{s:3,group:1,items:[['判敛：Σₙ₌₁∞ 1/[n(n+1)]。','收敛，部分分式 1/n−1/(n+1)，望远镜求和为 1。'],['判敛：Σₙ₌₁∞ (-1)ⁿ/√n。','交错项单调趋零，Leibniz 判别收敛；绝对值级数是 p=1/2，发散，故条件收敛。']]},
+{s:3,group:1,items:[['有界函数在闭区间仅有有限个间断点，是否 Riemann 可积？','是。有限集测度为零，用 Lebesgue 判别定理。'],['连续函数在 [a,b] 上必一致连续吗？','是，Heine–Cantor 定理。']]},
+{s:3,group:1,items:[['Σaₙ 绝对收敛，是否必有 aₙ→0？','是，绝对收敛蕴含级数收敛，收敛级数通项趋零。'],['∫₁∞ x⁻ᵖdx 在何种 p 下收敛？','当且仅当 p>1。']]},
+{s:3,group:1,items:[['若 f 在 [a,b] 可导且 f′(x)>0，f 是否严格递增？','是。对任意 x₁<x₂ 用 Lagrange 中值定理，f(x₂)−f(x₁)=f′(ξ)(x₂−x₁)>0。'],['函数列一致收敛是否推出逐点收敛？','是。对任意固定 x，一致误差控制自然给出逐点误差控制。']]},
+{s:8,group:2,items:[['判断 Σₙ₌₁∞ (2n)!/n! 的敛散性。','aₙ₊₁/aₙ=2(2n+1)→∞，通项不趋零，级数发散。'],['判断 Σₙ₌₁∞ 3ⁿ/n! 的敛散性。','比值 aₙ₊₁/aₙ=3/(n+1)→0<1，故绝对收敛。']]},
+{s:8,group:2,items:[['求 y=b(1−x²/a²)，0≤x≤a 与 x 轴围成面积。','A=∫₀ᵃb(1−x²/a²)dx=2ab/3。'],['求直线 x/a+y/b=1 与坐标轴围成面积。','A=∫₀ᵃb(1−x/a)dx=ab/2。']]},
+{s:8,group:3,items:[['计算 ∫₀^{π/2} sin x cos x dx。','令 u=sin x，积分为 ∫₀¹u du=1/2。'],['计算 ∫₀¹ x e^{x²}dx。','令 u=x²，结果为 (e−1)/2。']]},
+{s:8,group:3,items:[['计算 ∫₀¹ x/√(1−x²) dx。','令 u=1−x²，结果为 1。'],['计算 ∫₀¹ x/(1+x²) dx。','令 u=1+x²，结果为 (ln 2)/2。']]},
+{s:8,group:3,items:[['讨论 Σₙ₌₁∞ (-1)ⁿ/n 的绝对与条件收敛。','交错调和级数收敛；绝对值级数为调和级数发散，因此条件收敛。'],['讨论 Σₙ₌₁∞ (-1)ⁿ/n² 的绝对与条件收敛。','绝对值级数是 p=2 收敛，故原级数绝对收敛。']]},
+{s:8,group:4,items:[['证明：若 f∈R[a,b]，则 eᶠ∈R[a,b]。','f 有界，取包含其值域的紧区间，指数函数在该区间一致连续。可积函数经连续函数复合仍可积，故 eᶠ Riemann 可积。'],['证明：若 f 连续于 [a,b]，则 |f| Riemann 可积。','f 连续故 Riemann 可积；绝对值函数连续，且连续函数复合连续，所以 |f| 连续并可积。']]},
+{s:12,group:5,items:[['讨论 ∫₁∞ sin x/xᵅ dx（α>0）的绝对与条件收敛。','Dirichlet 判别知 α>0 时收敛。绝对值积分与 ∫₁∞|sin x|/xᵅ 同敛散，α>1 收敛；0<α≤1 发散。因此后者条件收敛，前者绝对收敛。'],['讨论 ∫₀¹ (ln x)/xᵅ dx（α∈R）的敛散。','令 x=e⁻ᵗ，积分绝对值化为 ∫₀∞t e^{-(1−α)t}dt；当 α<1 收敛，当 α≥1 发散。收敛时为 −1/(1−α)²。']]},
+{s:8,group:6,items:[['求 limₙ→∞ n∫₀¹xⁿ dx。','积分=1/(n+1)，故 n/(n+1)→1。'],['求 limₙ→∞ ∫₀¹(1+x/n)ⁿ dx。','被积函数逐点趋于 eˣ，且在 [0,1] 上一致收敛（或用一致极限），极限为 ∫₀¹eˣdx=e−1。']]}
+];
+const headings=[['一、填空题','每题4分'],['二、单项选择题','每题3分'],['三、解答题','每题8分'],['四、计算题','每题8分'],['五、证明题','8分'],['六、反常积分','12分'],['七、极限','8分']];
+function makePaper(){const chosen=bank.map(b=>b.items[Math.floor(Math.random()*b.items.length)]);let i=0,html='';for(let g=0;g<headings.length;g++){let members=bank.map((b,j)=>({b,j})).filter(x=>x.b.group===g);html+=`<h3>${headings[g][0]} <span class="qscore">${headings[g][1]}</span></h3>`;for(const {b,j} of members){i++;const [q,a]=chosen[j];html+=`<details class="exam-q"><summary><span class="qhead"><span>${i}. ${q}</span><span class="qscore">${b.s}分</span></span></summary><div class="answer">${a}</div></details>`}}document.querySelector('#paper').innerHTML=html}
+document.querySelectorAll('nav [data-page]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page.id===button.dataset.page));document.querySelectorAll('nav [data-page]').forEach(item=>item.classList.toggle('active',item===button));window.scrollTo({top:0,behavior:'smooth'})}));
+document.querySelector('#generate').addEventListener('click',makePaper);document.querySelector('#toggle-all').addEventListener('click',()=>{const ds=[...document.querySelectorAll('#paper details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);document.querySelector('#toggle-all').textContent=open?'收起全部答案':'展开全部答案'});makePaper();
+  </script>
+  <style>
+    .notes-page .page{display:none}
+    .notes-page .page.active{display:block}
+    .notes-page .panel{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:25px 0;margin:0;box-shadow:none}
+    .notes-page h2{font-weight:500}
+    .notes-page .sub,.notes-page .qscore{color:var(--muted)}
+    .notes-page .cards{gap:1px;background:var(--line);border:1px solid var(--line)}
+    .notes-page .card{background:var(--paper);border:0;border-radius:0;padding:18px;box-shadow:none}
+    .notes-page .card b{color:var(--accent)}
+    .notes-page .topic{background:var(--paper);border-left:3px solid var(--accent);border-radius:0}
+    .notes-page .formula,.notes-page .paper-meta span{background:color-mix(in srgb,var(--paper) 70%,var(--ink) 8%);border-radius:0}
+    .notes-page .answer,.notes-page .notice{background:color-mix(in srgb,var(--paper) 72%,var(--ink) 9%);border-left:3px solid var(--accent);border-radius:0}
+    .notes-page button{font:inherit;border:1px solid var(--ink);border-radius:0;padding:9px 14px;background:var(--ink);color:var(--paper);cursor:pointer}
+    .notes-page button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+    .notes-page button:hover{color:var(--accent);border-color:var(--accent)}
+    .notes-page .exam-q{border-color:var(--line)}
+    .notes-page .exam-q summary:hover{color:var(--accent)}
+    .report-meta a{color:inherit;text-decoration:none}.report-meta a:hover{color:var(--accent)}
+  </style>
+</BaseLayout>
