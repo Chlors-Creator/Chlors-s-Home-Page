@@ -1,0 +1,234 @@
+---
+interface Props {
+  href: string;
+  title: string;
+}
+
+const { href, title } = Astro.props;
+---
+
+<section class="pdf-viewer" data-pdf-viewer data-pdf-url={href} aria-label={`${title} PDF 阅读器`}>
+  <div class="pdf-toolbar">
+    <button type="button" data-pdf-prev disabled>上一页</button>
+    <p data-pdf-status aria-live="polite">展开后加载 PDF</p>
+    <button type="button" data-pdf-next disabled>下一页</button>
+  </div>
+  <div class="pdf-page">
+    <canvas aria-label={`${title} 页面内容`}></canvas>
+  </div>
+</section>
+
+<script>
+  import * as pdfjsLib from 'pdfjs-dist';
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.mjs?url';
+
+  const MAX_PDF_SCALE = 2;
+  type PdfDocument = Awaited<ReturnType<typeof pdfjsLib.getDocument>['promise']>;
+  type PdfState = {
+    pdf: PdfDocument | null;
+    loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null;
+    loadingPromise: Promise<void> | null;
+    pageNumber: number;
+    renderTask: { promise: Promise<void>; cancel: () => void } | null;
+  };
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+  const viewerStates = new Map<HTMLElement, PdfState>();
+
+  function statusElement(viewer: HTMLElement): HTMLElement | null {
+    const status = viewer.querySelector('[data-pdf-status]');
+    return status instanceof HTMLElement ? status : null;
+  }
+
+  function setStatus(viewer: HTMLElement, message: string): void {
+    const status = statusElement(viewer);
+    if (status) status.textContent = message;
+  }
+
+  function setControls(viewer: HTMLElement, state: PdfState): void {
+    const previous = viewer.querySelector('[data-pdf-prev]');
+    const next = viewer.querySelector('[data-pdf-next]');
+    if (previous instanceof HTMLButtonElement) previous.disabled = !state.pdf || state.pageNumber <= 1;
+    if (next instanceof HTMLButtonElement) next.disabled = !state.pdf || state.pageNumber >= state.pdf.numPages;
+  }
+
+  function getViewerState(viewer: HTMLElement): PdfState {
+    const existing = viewerStates.get(viewer);
+    if (existing) return existing;
+    const state: PdfState = { pdf: null, loadingTask: null, loadingPromise: null, pageNumber: 1, renderTask: null };
+    viewerStates.set(viewer, state);
+    return state;
+  }
+
+  function isRenderCancellation(error: unknown): boolean {
+    return error instanceof Error && error.name === 'RenderingCancelledException';
+  }
+
+  async function renderCurrentPage(viewer: HTMLElement, state: PdfState): Promise<void> {
+    if (!state.pdf) return;
+    state.renderTask?.cancel();
+    const page = await state.pdf.getPage(state.pageNumber);
+    const canvas = viewer.querySelector('canvas');
+    if (!(canvas instanceof HTMLCanvasElement)) throw new Error('PDF 阅读器缺少画布');
+    const baseViewport = page.getViewport({ scale: 1 });
+    const displayScale = Math.min(viewer.clientWidth / baseViewport.width, MAX_PDF_SCALE);
+    const viewport = page.getViewport({ scale: displayScale });
+    const outputScale = window.devicePixelRatio || 1;
+    const context = canvas.getContext('2d', { alpha: false });
+    if (!context) throw new Error('无法创建 PDF 画布上下文');
+    canvas.width = Math.floor(viewport.width * outputScale);
+    canvas.height = Math.floor(viewport.height * outputScale);
+    canvas.style.width = `${Math.floor(viewport.width)}px`;
+    const task = page.render({
+      canvasContext: context,
+      viewport,
+      transform: outputScale === 1 ? undefined : [outputScale, 0, 0, outputScale, 0, 0],
+    });
+    state.renderTask = task;
+    try {
+      await task.promise;
+      if (state.renderTask === task) state.renderTask = null;
+      setStatus(viewer, `第 ${state.pageNumber} / ${state.pdf.numPages} 页`);
+    } catch (error) {
+      if (!isRenderCancellation(error)) throw error;
+    }
+  }
+
+  function showError(viewer: HTMLElement, error: unknown): void {
+    const message = error instanceof Error ? error.message : String(error);
+    setStatus(viewer, `PDF 加载失败：${message}`);
+    console.error('PDF 阅读器加载失败', error);
+  }
+
+  async function openViewer(viewer: HTMLElement): Promise<void> {
+    const url = viewer.dataset.pdfUrl;
+    if (!url) throw new Error('PDF 阅读器缺少文件地址');
+    const state = getViewerState(viewer);
+    try {
+      if (state.loadingPromise) return await state.loadingPromise;
+      if (state.pdf) return await renderCurrentPage(viewer, state);
+      setStatus(viewer, '正在加载 PDF…');
+      state.loadingTask = pdfjsLib.getDocument({
+        url,
+        cMapUrl: '/pdfjs/cmaps/',
+        cMapPacked: true,
+        standardFontDataUrl: '/pdfjs/standard_fonts/',
+        wasmUrl: '/pdfjs/wasm/',
+      });
+      const loadingTask = state.loadingTask;
+      state.loadingPromise = loadingTask.promise
+        .then(async pdf => {
+          state.pdf = pdf;
+          setControls(viewer, state);
+          await renderCurrentPage(viewer, state);
+        })
+        .finally(() => {
+          state.loadingTask = null;
+          state.loadingPromise = null;
+        });
+      await state.loadingPromise;
+    } catch (error) {
+      showError(viewer, error);
+    }
+  }
+
+  function movePage(viewer: HTMLElement, step: number): void {
+    const state = viewerStates.get(viewer);
+    if (!state?.pdf) return;
+    const pageNumber = state.pageNumber + step;
+    if (pageNumber < 1 || pageNumber > state.pdf.numPages) return;
+    state.pageNumber = pageNumber;
+    setControls(viewer, state);
+    void renderCurrentPage(viewer, state).catch(error => showError(viewer, error));
+  }
+
+  function initializeOpenViewers(): void {
+    document.querySelectorAll<HTMLElement>('[data-pdf-viewer]').forEach(viewer => {
+      if (viewer.closest('details')?.open) void openViewer(viewer);
+    });
+  }
+
+  function handleDetailsToggle(event: Event): void {
+    const details = event.target;
+    if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+    const viewer = details.querySelector<HTMLElement>('[data-pdf-viewer]');
+    if (viewer) void openViewer(viewer);
+  }
+
+  function handlePageControls(event: MouseEvent): void {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const control = target.closest('[data-pdf-prev], [data-pdf-next]');
+    const viewer = control?.closest<HTMLElement>('[data-pdf-viewer]');
+    if (!viewer || !control) return;
+    movePage(viewer, control.hasAttribute('data-pdf-prev') ? -1 : 1);
+  }
+
+  function destroyViewers(): void {
+    viewerStates.forEach(state => {
+      state.renderTask?.cancel();
+      void state.loadingTask?.destroy();
+      void state.pdf?.destroy();
+    });
+    viewerStates.clear();
+  }
+
+  document.addEventListener('toggle', handleDetailsToggle, true);
+  document.addEventListener('click', handlePageControls);
+  document.addEventListener('astro:page-load', initializeOpenViewers);
+  document.addEventListener('astro:before-swap', destroyViewers);
+  initializeOpenViewers();
+</script>
+
+<style>
+  .pdf-viewer {
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .pdf-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pdf-toolbar button {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .pdf-toolbar button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .pdf-toolbar p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .pdf-page {
+    overflow: auto;
+    padding: 12px;
+    background: #f1f1f1;
+    text-align: center;
+  }
+
+  .pdf-page canvas {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #fff;
+  }
+</style>
+

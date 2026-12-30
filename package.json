@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "music:build": "node scripts/build-music-library.mjs",
-    "predev": "npm run music:build",
+    "pdfjs:assets": "node scripts/copy-pdfjs-assets.mjs",
+    "predev": "npm run music:build && npm run pdfjs:assets",
     "dev": "astro dev",
-    "build": "npm run music:build && astro build",
+    "build": "npm run music:build && npm run pdfjs:assets && astro build",
     "build:with-music": "npm run build",
     "preview": "astro preview",
     "test": "node --test tests"
@@ -17,6 +18,7 @@
     "amplitudejs": "^5.3.2",
     "astro": "^7.4.2",
     "music-metadata": "^12.2.3",
+    "pdfjs-dist": "^6.5.438",
     "three": "^0.186.1",
     "typescript": "^6.0.3"
   },

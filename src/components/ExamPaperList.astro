@@ -1,4 +1,6 @@
 ---
+import PdfViewer from './PdfViewer.astro';
+
 interface Paper {
   title: string;
   href: string;
@@ -30,7 +32,7 @@ const sortedPapers = [...papers].sort((left, right) => {
       <div class="exam-paper-viewer">
         {paper.format === 'pdf' ? (
           <>
-            <iframe class="exam-paper-preview" src={paper.href} title={`${paper.title}原卷预览`} loading="lazy"></iframe>
+            <PdfViewer source={paper.href} title={paper.title} />
             <a class="exam-paper-open" href={paper.href} target="_blank" rel="noopener">在新标签页打开 PDF</a>
           </>
         ) : (
@@ -112,16 +114,6 @@ const sortedPapers = [...papers].sort((left, right) => {
     padding: 0 0 22px 32px;
   }
 
-  .exam-paper-preview {
-    display: block;
-    width: 100%;
-    height: 76vh;
-    min-height: 560px;
-    margin-bottom: 12px;
-    border: 1px solid var(--line);
-    background: #fff;
-  }
-
   .exam-paper-open {
     display: inline-block;
     margin-right: 18px;
@@ -135,11 +127,6 @@ const sortedPapers = [...papers].sort((left, right) => {
   @media (max-width: 700px) {
     .exam-paper-viewer {
       padding-left: 0;
-    }
-
-    .exam-paper-preview {
-      height: 68vh;
-      min-height: 480px;
     }
 
   }
