@@ -1,7 +1,6 @@
 ---
-import { readFileSync } from 'node:fs';
+import guideContent from './content.html?raw';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-const guideContent = readFileSync(new URL('./content.html', import.meta.url), 'utf8');
 ---
 <BaseLayout title="数理方法">
   <header class="report-head">
