@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import content from '../../data/physics-ii.html?raw';
+---
+<BaseLayout title="大学物理 II">
+  <header class="report-head">
+    <div><p class="eyebrow">STUDY NOTES / NOTE_002</p><h1>大学物理 II</h1></div>
+    <a href="/notes/">返回笔记目录</a>
+  </header>
+  <div class="study-page" set:html={content} />
+  <script is:inline data-astro-rerun>
+  (() => {
+const blanks=[
+{p:2,t:'半径 R 的圆形平行板电容器缓慢充电，板间电场变化率为 dE/dt。求位移电流。',a:'I_d=ε₀πR²(dE/dt)。'},
+{p:2,t:'电势 V=A ln(x²+y²)，求电场 x 分量。',a:'Eₓ=−∂V/∂x=−2Ax/(x²+y²)。'},
+{p:2,t:'无限长导线电流 I₁ 与平行导线相距 a，另一端距 a+b；有限导线电流 I₂，与垂线夹角 θ。求安培力。',a:'F=μ₀I₁I₂/[2πsinθ]·ln[(a+b)/a]。'},
+{p:2,t:'自然光强 Iₐ 与线偏振光强 Iᵦ 混合，旋转检偏器得 n=Imin/Imax。求 Iₐ/Iᵦ。',a:'Imin=Iₐ，Imax=Iₐ+Iᵦ，Iₐ/Iᵦ=n/(1−n)。'},
+{p:3,t:'光程差 δ=λ/4，两束等强相干光的相位差与 I/Imax 分别为？',a:'Δφ=π/2；I/Imax=cos²(π/4)=1/2。'},
+{p:8,t:'沿 +x 传播的简谐波，原点 t=0 向 +y 运动；写出波函数、P(3λ/4)振动方程、波密端反射波以及节点。',a:'ω=2πν，k=ω/u。yᵢ=A sin(ωt−kx)，yP=A cosωt。反射端 L=3λ/4：yᵣ=−A sin(ωt+kx−2kL)。节点 x=λ/4、3λ/4。'},
+{p:5,t:'声源频率 500 Hz 静止；观察者以 20 m/s 远离声源。另一声源同频以 60 m/s 远离，声速 330 m/s。求两听到频率及拍频。',a:'f₁=500(330−20)/330=469.7 Hz；f₂=500(330−20)/(330+60)=397.4 Hz；拍频 72.3 Hz。'},
+{p:2,t:'偏振片后接光轴成 30° 的半波片或四分之一波片，输出各为何种偏振？',a:'半波片后为线偏振光；四分之一波片后为椭圆偏振光（正交分量不等幅、相差 π/2）。'},
+{p:4,t:'电介质球半径 R、介电常数 ε₁，中心点电荷 q，外部介质 ε₂。求球内 r 处电势。',a:'V(r)=q/(4πε₁)(1/r−1/R)+q/(4πε₂R)。'},
+{p:2,t:'自然光过理想偏振片，再过与其成 60° 的检偏器，出射强度占入射强度多少？',a:'I/I入=½cos²60°=1/8。'},
+{p:3,t:'迈克耳孙仪中镜移动 Δx，视场内有 N 条纹通过。写出波长 λ。',a:'光程改变量 2Δx=Nλ，故 λ=2Δx/N。'},
+{p:2,t:'光栅 d sinθ=kλ，给出第 k 级缺级条件（单缝宽 a）。',a:'同时满足 d/a=k/k₁ 为整数，即光栅主极大落在单缝暗纹位置；k₁≥1。'},
+{p:3,t:'半径 R 的圆环均匀带电 Q，轴线上距中心 z 处电势（V∞=0）？',a:'V=Q/[4πε₀√(R²+z²)]。'},
+{p:3,t:'接地平面上方 d 处点电荷 q，写出镜像法中 P 点电场矢量。',a:'以真实电荷位置为原点，镜像电荷 −q 位于平面下方 2d；E⃗=(q/4πε₀)[r⃗/r³−r⃗′/r′³]。'},
+{p:3,t:'无限长直螺线管 n 匝/米、电流 I、截面积 S，求内部磁场与长度 l 段磁能。',a:'B=μ₀nI；W=½LI²=B²(Sl)/(2μ₀)。'},
+{p:2,t:'一平行板电容器面积 S、间距 d、填充介电常数 ε，求电容。',a:'C=εS/d。'},
+{p:2,t:'单缝宽 a 的夫琅禾费衍射，写出第 k 级暗纹条件。',a:'a sinθ=kλ，k=±1,±2,…。'},
+{p:3,t:'光栅缝数 N、级次 k，写出分辨本领。',a:'R=λ/Δλ=kN。'},
+{p:4,t:'波长 λ 的光经厚度 d、折射率差 |ne−no| 的晶片，写出两分量相位差。',a:'Δφ=2π|ne−no|d/λ。'}];
+const calcs=[
+{p:10,t:'600 nm 单色光垂直入射光栅，相邻主极大 sinθ 差 0.12；第 5 级缺级。求 d 与最小缝宽 a。',a:'λ/d=0.12，d=5.0 μm。第 5 级缺级且取最小整数比 d/a=5，a=1.0 μm。'},
+{p:6,t:'两正交偏振片间放厚 0.020 mm 晶片，|no−ne|=0.18，光轴成 45°。求 400–700 nm 中消光波长。',a:'δ=0.18×20000=3600 nm；消光 δ/λ=m。区间内 m=6…9，λ=600、514.3、450、400 nm。'},
+{p:6,t:'载流线圈磁矩大小 m=0.40 A·m²，与 B=0.30 T 夹角 60°。求力矩与转到平行时磁场力矩功。',a:'τ=mB sin60°=0.104 N·m。U=−mB cosθ，磁场力矩功 W=−ΔU=mB(1−cos60°)=0.060 J。'},
+{p:8,t:'波长 λ 的光垂直照射半径 R 的平凸透镜与平板形成的空气牛顿环。求第 k 级暗环半径。',a:'t≈r²/(2R)，反射暗纹 2t=kλ；rₖ=√(kRλ)，k=0,1,2,…。'},
+{p:8,t:'线圈电阻 R，面积 A(t)=A₀−αt，处于垂直匀强磁场 B。求感应电流及焦耳热功率。',a:'|ε|=Bα，I=Bα/R；P=I²R=B²α²/R。方向由楞次定律确定。'},
+{p:10,t:'半径 r₀ 的导线环在垂直匀强场 B 中以恒外力 F 均匀收缩，电阻 R。求闭合时间。',a:'|ε|=2πBr|dr/dt|，Fv=ε²/R，故 t=4π²B²r₀³/(3FR)。'},
+{p:9,t:'点电荷 q 距 εr 介质半空间界面 d，求界面总极化电荷。',a:'镜像电荷 q′=q(1−εr)/(1+εr)，界面总极化电荷 Qpol=q′。'},
+{p:10,t:'电子由静止经电势差 U 加速，求德布罗意波长。',a:'p=√(2mₑeU)，λ=h/√(2mₑeU)。'},
+{p:6,t:'平面电磁波真空中电场振幅 E₀，写出磁场振幅与平均强度。',a:'B₀=E₀/c；I=½ε₀cE₀²。'},
+{p:8,t:'双缝间距 d、屏距 L、波长 λ，求第 m 级亮纹位置及相邻间距。',a:'xₘ=mλL/d；Δx=λL/d。'}];
+const blankScores=[2,2,2,2,3,8,5,2,4,2,2,3,3,3],calcScores=[10,6,6,8,8,10,9];
+function chooseByScores(arr,scores){return scores.map(score=>{const pool=arr.filter(q=>q.p===score);return pool[Math.floor(Math.random()*pool.length)]})}
+function render(){const b=chooseByScores(blanks,blankScores),c=chooseByScores(calcs,calcScores);let out='<div class="paper-head"><h3>随机练习卷</h3><span class="tag">总分 100 · '+new Date().toLocaleString('zh-CN')+'</span></div><h3>一、填空题（共 43 分）</h3>';b.forEach((q,i)=>out+=`<details class="q"><summary>${i+1}（${q.p}分）${q.t}</summary><p class="ans">参考答案：${q.a}</p></details>`);out+='<h3>二、计算题（共 57 分）</h3>';c.forEach((q,i)=>out+=`<details class="q"><summary>${i+1}（${q.p}分）${q.t}</summary><p class="ans">参考解答：${q.a}</p></details>`);const el=document.getElementById('quiz');el.innerHTML=out;el.classList.add('active');document.getElementById('status').textContent='已生成；点击题目可展开答案。';}
+document.getElementById('make').addEventListener('click',render);
+  })();
+  </script>
+<style is:global>.study-page{max-width:1280px}.study-page .section{margin:0 0 68px;scroll-margin-top:26px}.study-page .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px;padding:27px 0 12px;border-bottom:1px solid var(--ink)}.study-page .kicker{font-size:11px;color:var(--accent);letter-spacing:.1em}.study-page .section h2{font-size:30px;font-weight:500;margin:6px 0 0}.study-page .hint{font-size:12px;color:var(--muted)}.study-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.study-page .card{padding:21px;background:var(--paper)}.study-page .card h3{font-size:16px;font-weight:600;margin:0 0 9px}.study-page .card p,.study-page .card li,.study-page .q p{font-size:14px}.study-page .formula{display:block;padding:5px 10px;margin:10px 0;border-left:2px solid var(--accent);font-size:14px;overflow-wrap:anywhere}.study-page .paper{padding:22px 0;margin:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.study-page .paper-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.study-page .paper h3{font-size:16px}.study-page .tag{color:var(--accent);font-size:11px}.study-page .q{padding:13px 0;border-bottom:1px solid var(--line)}.study-page .q summary{cursor:pointer;list-style:none;display:flex;gap:10px;font-weight:500}.study-page .q summary::-webkit-details-marker{display:none}.study-page .q summary:before{content:"＋";color:var(--accent)}.study-page .q[open] summary:before{content:"−"}.study-page .ans{margin:10px 0 0 25px;padding:10px 13px;border-left:2px solid var(--accent);background:rgba(212,98,26,.07)}.study-page .toolbar{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:13px}.study-page .button{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:9px 14px;font:inherit;cursor:pointer}.study-page .button:hover{border-color:var(--accent);color:var(--accent)}.study-page .quiz{display:none}.study-page .quiz.active{display:block}.study-page .notice{color:var(--muted);font-size:13px}@media(max-width:760px){.study-page .grid{grid-template-columns:1fr}.study-page .section-head{display:block}.study-page .hint{margin-top:8px}}</style>
+</BaseLayout>
