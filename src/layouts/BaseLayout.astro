@@ -9,6 +9,7 @@ import '../styles/links.css';
 import '../styles/console-cards.css';
 import '../styles/playlist-covers.css';
 import '../styles/music-player.css';
+import '../styles/notes.css';
 const { title } = Astro.props;
 ---
 <!doctype html>
@@ -20,7 +21,10 @@ const { title } = Astro.props;
     <title>{title} // 乃春_Chlors</title>
     <link rel="stylesheet" href="/theme-modal.css?v=20260905-2" />
     <script is:inline>
-      document.documentElement.dataset.themeChoice = localStorage.getItem('site-theme-choice') || 'paper';
+      const savedTheme = localStorage.getItem('site-theme-choice');
+      const initialTheme = !savedTheme || savedTheme === 'paper' ? 'atori' : savedTheme;
+      document.documentElement.dataset.themeChoice = initialTheme;
+      if (savedTheme === 'paper') localStorage.setItem('site-theme-choice', initialTheme);
     </script>
     <ClientRouter />
   </head>

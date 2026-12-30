@@ -18,7 +18,8 @@
     modal.classList.add('is-closing');
     modal.addEventListener('animationend', () => modal.remove(), { once: true });
   };
-  const restoreTheme = () => applyTheme(localStorage.getItem('site-theme-choice') || 'paper');
+  const getPreferredTheme = () => localStorage.getItem('site-theme-choice') || 'atori';
+  const restoreTheme = () => applyTheme(getPreferredTheme());
   restoreTheme();
 
   if (!window.__themeControlsReady) {
@@ -45,7 +46,7 @@
       modal.className = 'theme-modal';
       modal.innerHTML = `<section class="theme-modal-panel" role="dialog" aria-modal="true" aria-label="选择主题"><h2 class="theme-modal-title">SELECT THEME / 选择主题</h2><div class="theme-options"><button class="theme-option" data-theme="paper"><span class="theme-swatch"></span><span class="theme-name">米黄色</span></button><button class="theme-option" data-theme="white"><span class="theme-swatch"></span><span class="theme-name">纯白色</span></button><button class="theme-option" data-theme="black"><span class="theme-swatch"></span><span class="theme-name">黑色</span></button><button class="theme-option" data-theme="atori"><span class="theme-swatch"></span><span class="theme-name">亚托莉</span></button><button class="theme-option" data-theme="luoqian"><span class="theme-swatch"></span><span class="theme-name">洛茜</span></button><button class="theme-option pending"><span class="theme-swatch"></span><span class="theme-name">待定主题 06</span></button></div></section>`;
       document.body.appendChild(modal);
-      modal.querySelector(`[data-theme="${localStorage.getItem('site-theme-choice') || 'paper'}"]`)?.classList.add('is-selected');
+      modal.querySelector(`[data-theme="${getPreferredTheme()}"]`)?.classList.add('is-selected');
       modal.addEventListener('click', (modalEvent) => {
         if (modalEvent.target === modal) closeModal(modal);
         const option = modalEvent.target.closest('.theme-option');
