@@ -15,4 +15,3 @@ for (const directory of assetDirectories) {
   await rm(destination, { recursive: true, force: true });
   await cp(source, destination, { recursive: true });
 }
-

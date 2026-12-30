@@ -12,6 +12,8 @@ interface Props {
   papers: Paper[];
 }
 
+import PdfViewer from './PdfViewer.astro';
+
 const { papers } = Astro.props;
 const sortedPapers = [...papers].sort((left, right) => {
   if (left.year === null) return right.year === null ? 0 : 1;
@@ -32,7 +34,7 @@ const sortedPapers = [...papers].sort((left, right) => {
       <div class="exam-paper-viewer">
         {paper.format === 'pdf' ? (
           <>
-            <PdfViewer source={paper.href} title={paper.title} />
+            <PdfViewer href={paper.href} title={paper.title} />
             <a class="exam-paper-open" href={paper.href} target="_blank" rel="noopener">在新标签页打开 PDF</a>
           </>
         ) : (

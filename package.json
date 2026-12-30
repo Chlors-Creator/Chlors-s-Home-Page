@@ -10,7 +10,8 @@
     "build": "npm run music:build && npm run pdfjs:assets && astro build",
     "build:with-music": "npm run build",
     "preview": "astro preview",
-    "test": "node --test tests"
+    "test": "node --test tests",
+    "pdfjs:assets": "node scripts/copy-pdfjs-assets.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -20,7 +21,8 @@
     "music-metadata": "^12.2.3",
     "pdfjs-dist": "^6.5.438",
     "three": "^0.186.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261022.1",
