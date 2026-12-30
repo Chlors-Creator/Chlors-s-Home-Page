@@ -1,195 +1,232 @@
 {
   "mathAnalysis": [
     {
-      "title": "2019级数学分析(荣誉)第1学期期终试卷2019-12-31A卷",
-      "href": "/exam-papers/math-analysis/math-analysis-001.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "2020级数学分析(荣誉)第1学期期终试卷2020-12-29A卷",
-      "href": "/exam-papers/math-analysis/math-analysis-002.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "2022级数学分析(荣誉)第1学期期终考试2023-01-03A卷",
-      "href": "/exam-papers/math-analysis/math-analysis-003.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "2023级数学分析第1学期期终考试2024-01-03A卷",
-      "href": "/exam-papers/math-analysis/math-analysis-004.pdf",
-      "format": "pdf"
+      "title": "25-26期末",
+      "href": "/exam-papers/math-analysis/math-analysis-024.pdf",
+      "format": "pdf",
+      "year": 2026
     },
     {
       "title": "2024级数学分析第1学期期终考试2025-01-07A卷",
       "href": "/exam-papers/math-analysis/math-analysis-005.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2025
     },
     {
-      "title": "21数分期末",
-      "href": "/exam-papers/math-analysis/math-analysis-006.pdf",
-      "format": "pdf"
+      "title": "2023级数学分析第1学期期终考试2024-01-03A卷",
+      "href": "/exam-papers/math-analysis/math-analysis-004.pdf",
+      "format": "pdf",
+      "year": 2024
+    },
+    {
+      "title": "2022级数学分析(荣誉)第1学期期终考试2023-01-03A卷",
+      "href": "/exam-papers/math-analysis/math-analysis-003.pdf",
+      "format": "pdf",
+      "year": 2023
     },
     {
       "title": "22期末数分",
       "href": "/exam-papers/math-analysis/math-analysis-007.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "2008级数学分析第1学期期终考试电、软院2009-01-07A",
-      "href": "/exam-papers/math-analysis/math-analysis-008.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2008级数学分析第1学期期终考试电、软院2009-01-07B",
-      "href": "/exam-papers/math-analysis/math-analysis-009.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2008级数学分析第1学期期终考试管院2009-01-07A",
-      "href": "/exam-papers/math-analysis/math-analysis-010.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2008级数学分析第1学期期终考试管院2009-01-07B",
-      "href": "/exam-papers/math-analysis/math-analysis-011.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2009级数学分析第1学期期终考试电院2009-01-13A",
-      "href": "/exam-papers/math-analysis/math-analysis-012.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2009级数学分析第1学期期终考试电院2010-01-13B",
-      "href": "/exam-papers/math-analysis/math-analysis-013.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2009级数学分析第1学期期终考试管院2010-01-13A",
-      "href": "/exam-papers/math-analysis/math-analysis-014.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2009级数学分析第1学期期终考试管院2010-01-13B",
-      "href": "/exam-papers/math-analysis/math-analysis-015.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2010级数学分析第1学期期终考试2011-1-14（A卷）",
-      "href": "/exam-papers/math-analysis/math-analysis-016.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2010级数学分析第1学期期终考试2011-1-14（B卷）",
-      "href": "/exam-papers/math-analysis/math-analysis-017.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2011级数学分析第1学期期终考试2011-12-30（A卷）",
-      "href": "/exam-papers/math-analysis/math-analysis-018.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2011级数学分析第1学期期终考试2011-12-30（B卷）",
-      "href": "/exam-papers/math-analysis/math-analysis-019.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2012级数学分析第1学期终试卷2013-1-2(A卷)",
-      "href": "/exam-papers/math-analysis/math-analysis-020.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2013级数学分析第1学期终试卷2014-1-2(A卷)",
-      "href": "/exam-papers/math-analysis/math-analysis-021.doc",
-      "format": "doc"
-    },
-    {
-      "title": "2021级数学分析(荣誉)第1学期期终试卷2022-01-05A卷",
-      "href": "/exam-papers/math-analysis/math-analysis-022.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2023
     },
     {
       "title": "2022 秋 数分Ⅰ期末卷",
       "href": "/exam-papers/math-analysis/math-analysis-023.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "25-26期末",
-      "href": "/exam-papers/math-analysis/math-analysis-024.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2023
     },
     {
       "title": "期末试卷B卷",
       "href": "/exam-papers/math-analysis/math-analysis-025.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2023
     },
     {
-      "title": "数分期末_2019-2020",
-      "href": "/exam-papers/math-analysis/math-analysis-026.pdf",
-      "format": "pdf"
+      "title": "21数分期末",
+      "href": "/exam-papers/math-analysis/math-analysis-006.pdf",
+      "format": "pdf",
+      "year": 2022
     },
     {
-      "title": "数分期末_2020-2021",
-      "href": "/exam-papers/math-analysis/math-analysis-027.pdf",
-      "format": "pdf"
+      "title": "2021级数学分析(荣誉)第1学期期终试卷2022-01-05A卷",
+      "href": "/exam-papers/math-analysis/math-analysis-022.pdf",
+      "format": "pdf",
+      "year": 2022
     },
     {
       "title": "数分期末_2021-2022试卷",
       "href": "/exam-papers/math-analysis/math-analysis-028.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2022
+    },
+    {
+      "title": "数分期末_2020-2021",
+      "href": "/exam-papers/math-analysis/math-analysis-027.pdf",
+      "format": "pdf",
+      "year": 2021
+    },
+    {
+      "title": "2020级数学分析(荣誉)第1学期期终试卷2020-12-29A卷",
+      "href": "/exam-papers/math-analysis/math-analysis-002.pdf",
+      "format": "pdf",
+      "year": 2020
+    },
+    {
+      "title": "数分期末_2019-2020",
+      "href": "/exam-papers/math-analysis/math-analysis-026.pdf",
+      "format": "pdf",
+      "year": 2020
+    },
+    {
+      "title": "2019级数学分析(荣誉)第1学期期终试卷2019-12-31A卷",
+      "href": "/exam-papers/math-analysis/math-analysis-001.pdf",
+      "format": "pdf",
+      "year": 2019
+    },
+    {
+      "title": "2013级数学分析第1学期终试卷2014-1-2(A卷)",
+      "href": "/exam-papers/math-analysis/math-analysis-021.doc",
+      "format": "doc",
+      "year": 2014
+    },
+    {
+      "title": "2012级数学分析第1学期终试卷2013-1-2(A卷)",
+      "href": "/exam-papers/math-analysis/math-analysis-020.doc",
+      "format": "doc",
+      "year": 2013
+    },
+    {
+      "title": "2010级数学分析第1学期期终考试2011-1-14（A卷）",
+      "href": "/exam-papers/math-analysis/math-analysis-016.doc",
+      "format": "doc",
+      "year": 2011
+    },
+    {
+      "title": "2010级数学分析第1学期期终考试2011-1-14（B卷）",
+      "href": "/exam-papers/math-analysis/math-analysis-017.doc",
+      "format": "doc",
+      "year": 2011
+    },
+    {
+      "title": "2011级数学分析第1学期期终考试2011-12-30（A卷）",
+      "href": "/exam-papers/math-analysis/math-analysis-018.doc",
+      "format": "doc",
+      "year": 2011
+    },
+    {
+      "title": "2011级数学分析第1学期期终考试2011-12-30（B卷）",
+      "href": "/exam-papers/math-analysis/math-analysis-019.doc",
+      "format": "doc",
+      "year": 2011
+    },
+    {
+      "title": "2009级数学分析第1学期期终考试电院2010-01-13B",
+      "href": "/exam-papers/math-analysis/math-analysis-013.doc",
+      "format": "doc",
+      "year": 2010
+    },
+    {
+      "title": "2009级数学分析第1学期期终考试管院2010-01-13A",
+      "href": "/exam-papers/math-analysis/math-analysis-014.doc",
+      "format": "doc",
+      "year": 2010
+    },
+    {
+      "title": "2009级数学分析第1学期期终考试管院2010-01-13B",
+      "href": "/exam-papers/math-analysis/math-analysis-015.doc",
+      "format": "doc",
+      "year": 2010
+    },
+    {
+      "title": "2008级数学分析第1学期期终考试电、软院2009-01-07A",
+      "href": "/exam-papers/math-analysis/math-analysis-008.doc",
+      "format": "doc",
+      "year": 2009
+    },
+    {
+      "title": "2008级数学分析第1学期期终考试电、软院2009-01-07B",
+      "href": "/exam-papers/math-analysis/math-analysis-009.doc",
+      "format": "doc",
+      "year": 2009
+    },
+    {
+      "title": "2008级数学分析第1学期期终考试管院2009-01-07A",
+      "href": "/exam-papers/math-analysis/math-analysis-010.doc",
+      "format": "doc",
+      "year": 2009
+    },
+    {
+      "title": "2008级数学分析第1学期期终考试管院2009-01-07B",
+      "href": "/exam-papers/math-analysis/math-analysis-011.doc",
+      "format": "doc",
+      "year": 2009
+    },
+    {
+      "title": "2009级数学分析第1学期期终考试电院2009-01-13A",
+      "href": "/exam-papers/math-analysis/math-analysis-012.doc",
+      "format": "doc",
+      "year": 2009
     }
   ],
   "physicsII": [
     {
-      "title": "17-18试卷",
-      "href": "/exam-papers/physics-ii/physics-ii-001.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "18-19试卷",
-      "href": "/exam-papers/physics-ii/physics-ii-002.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "19-20试卷",
-      "href": "/exam-papers/physics-ii/physics-ii-003.pdf",
-      "format": "pdf"
-    },
-    {
-      "title": "20-21试卷B",
-      "href": "/exam-papers/physics-ii/physics-ii-004.pdf",
-      "format": "pdf"
+      "title": "22-23试卷B",
+      "href": "/exam-papers/physics-ii/physics-ii-006.pdf",
+      "format": "pdf",
+      "year": 2023
     },
     {
       "title": "21-22试卷A",
       "href": "/exam-papers/physics-ii/physics-ii-005.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2022
     },
     {
-      "title": "22-23试卷B",
-      "href": "/exam-papers/physics-ii/physics-ii-006.pdf",
-      "format": "pdf"
+      "title": "20-21试卷B",
+      "href": "/exam-papers/physics-ii/physics-ii-004.pdf",
+      "format": "pdf",
+      "year": 2021
+    },
+    {
+      "title": "19-20试卷",
+      "href": "/exam-papers/physics-ii/physics-ii-003.pdf",
+      "format": "pdf",
+      "year": 2020
+    },
+    {
+      "title": "18-19试卷",
+      "href": "/exam-papers/physics-ii/physics-ii-002.pdf",
+      "format": "pdf",
+      "year": 2019
+    },
+    {
+      "title": "17-18试卷",
+      "href": "/exam-papers/physics-ii/physics-ii-001.pdf",
+      "format": "pdf",
+      "year": 2018
     }
   ],
   "mathMethods": [
     {
       "title": "2022年A卷",
       "href": "/exam-papers/mathematical-methods/mathematical-methods-001.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2022
     }
   ],
   "electrotechnics": [
     {
-      "title": "《电工学》期末样卷",
-      "href": "/exam-papers/electrotechnics/electrotechnics-001.pdf",
-      "format": "pdf"
-    },
-    {
       "title": "大学《电工学》期末考试试卷及参考答案",
       "href": "/exam-papers/electrotechnics/electrotechnics-002.pdf",
-      "format": "pdf"
+      "format": "pdf",
+      "year": 2025
+    },
+    {
+      "title": "《电工学》期末样卷",
+      "href": "/exam-papers/electrotechnics/electrotechnics-001.pdf",
+      "format": "pdf",
+      "year": null
     }
   ]
 }

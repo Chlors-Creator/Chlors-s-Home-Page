@@ -14,6 +14,13 @@ import content from '../../data/physics-ii.html?raw';
     <div class="study-page">
       <div set:html={content} />
       <section class="section" id="archive"><div class="section-head"><div><div class="kicker">PAST PAPERS</div><h2>期末卷汇总</h2></div></div><ExamPaperList papers={examPapers.physicsII} /></section>
+      <section class="section" id="generator">
+        <div class="section-head">
+          <div><div class="kicker">PRACTICE BUILDER</div><h2>题库组卷</h2></div>
+          <div class="hint">一键随机抽题；填空 14 题共 43 分，计算 7 题共 57 分</div>
+        </div>
+        <div class="paper"><div class="toolbar"><button class="button" id="make">随机生成一份试卷</button><span id="status">每次重新抽取等结构题目。</span></div><div id="quiz" class="quiz"></div></div>
+      </section>
     </div>
     <a class="study-back" href="/notes/">返回 04 笔记目录</a>
   </div>
