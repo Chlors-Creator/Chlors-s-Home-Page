@@ -1,0 +1,53 @@
+.review-tabs,
+.study-guide > .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-tabs button,
+.study-guide > .tabs button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.review-tabs button.active,
+.review-tabs button:hover,
+.study-guide > .tabs button.active,
+.study-guide > .tabs button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.study-back {
+  display: inline-block;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.study-back:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .review-tabs,
+  .study-guide > .tabs {
+    gap: 6px;
+  }
+
+  .review-tabs button,
+  .study-guide > .tabs button {
+    padding: 6px 9px;
+  }
+}

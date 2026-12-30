@@ -4,10 +4,14 @@ import content from '../../data/physics-ii.html?raw';
 ---
 <BaseLayout title="大学物理 II">
   <header class="report-head">
-    <div><p class="eyebrow">STUDY NOTES / NOTE_002</p><h1>大学物理 II</h1></div>
-    <a href="/notes/">返回笔记目录</a>
+    <div><p class="eyebrow">STUDY NOTES / 04 / NOTE_002</p><h1>大学物理 II</h1></div>
+    <div class="report-meta">COURSE NOTES<br />ELECTROMAGNETISM · WAVES · OPTICS</div>
   </header>
-  <div class="study-page" set:html={content} />
+  <div class="study-guide">
+    <nav class="review-tabs" aria-label="大学物理复习内容"><button class="active" data-panel="knowledge">01 知识点</button><button data-panel="archive">02 期末卷汇总</button><button data-panel="generator">03 题库组卷</button></nav>
+    <div class="study-page" set:html={content} />
+    <a class="study-back" href="/notes/">返回 04 笔记目录</a>
+  </div>
   <script is:inline data-astro-rerun>
   (() => {
 const blanks=[
@@ -47,5 +51,20 @@ function render(){const b=chooseByScores(blanks,blankScores),c=chooseByScores(ca
 document.getElementById('make').addEventListener('click',render);
   })();
   </script>
+  <script is:inline data-astro-rerun>
+    (() => {
+      const buttons = document.querySelectorAll('.review-tabs [data-panel]');
+      const sections = document.querySelectorAll('.study-page .section');
+      sections.forEach((section, index) => section.classList.toggle('active', index === 0));
+      buttons.forEach(button => button.addEventListener('click', () => {
+        buttons.forEach(item => item.classList.toggle('active', item === button));
+        sections.forEach(section => section.classList.toggle('active', section.id === button.dataset.panel));
+      }));
+    })();
+  </script>
+  <style is:global>
+    .study-page .section { display: none; }
+    .study-page .section.active { display: block; }
+  </style>
 <style is:global>.study-page{max-width:1280px}.study-page .section{margin:0 0 68px;scroll-margin-top:26px}.study-page .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px;padding:27px 0 12px;border-bottom:1px solid var(--ink)}.study-page .kicker{font-size:11px;color:var(--accent);letter-spacing:.1em}.study-page .section h2{font-size:30px;font-weight:500;margin:6px 0 0}.study-page .hint{font-size:12px;color:var(--muted)}.study-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.study-page .card{padding:21px;background:var(--paper)}.study-page .card h3{font-size:16px;font-weight:600;margin:0 0 9px}.study-page .card p,.study-page .card li,.study-page .q p{font-size:14px}.study-page .formula{display:block;padding:5px 10px;margin:10px 0;border-left:2px solid var(--accent);font-size:14px;overflow-wrap:anywhere}.study-page .paper{padding:22px 0;margin:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.study-page .paper-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.study-page .paper h3{font-size:16px}.study-page .tag{color:var(--accent);font-size:11px}.study-page .q{padding:13px 0;border-bottom:1px solid var(--line)}.study-page .q summary{cursor:pointer;list-style:none;display:flex;gap:10px;font-weight:500}.study-page .q summary::-webkit-details-marker{display:none}.study-page .q summary:before{content:"＋";color:var(--accent)}.study-page .q[open] summary:before{content:"−"}.study-page .ans{margin:10px 0 0 25px;padding:10px 13px;border-left:2px solid var(--accent);background:rgba(212,98,26,.07)}.study-page .toolbar{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:13px}.study-page .button{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:9px 14px;font:inherit;cursor:pointer}.study-page .button:hover{border-color:var(--accent);color:var(--accent)}.study-page .quiz{display:none}.study-page .quiz.active{display:block}.study-page .notice{color:var(--muted);font-size:13px}@media(max-width:760px){.study-page .grid{grid-template-columns:1fr}.study-page .section-head{display:block}.study-page .hint{margin-top:8px}}</style>
 </BaseLayout>
