@@ -40,6 +40,13 @@
   color: var(--accent);
 }
 
+.notes-page #knowledge,
+.study-page #knowledge,
+.electro-review #knowledge,
+.study-guide #knowledge {
+  margin-left: 20px;
+}
+
 @media (max-width: 700px) {
   .review-tabs,
   .study-guide > .tabs {
