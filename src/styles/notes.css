@@ -41,10 +41,7 @@
   color: var(--accent);
 }
 
-.notes-page #knowledge,
-.study-page #knowledge,
-.electro-review #knowledge,
-.study-guide #knowledge {
+#knowledge {
   margin-left: 20px;
 }
 
